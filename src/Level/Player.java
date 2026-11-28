@@ -1,10 +1,13 @@
 package Level;
 
 import Engine.Config;
+//import Engine.GamePanel;
+//import Engine.GameWindow;
 import Engine.GraphicsHandler;
 import Engine.Key;
 import Engine.KeyLocker;
 import Engine.Keyboard;
+//import Engine.ScreenManager;
 import EnhancedMapTiles.*;
 import GameObject.GameObject;
 import GameObject.Rectangle;
@@ -18,6 +21,9 @@ import Sound.SoundManager;
 import Utils.Direction;
 import Utils.Point;
 import java.util.ArrayList;
+
+//import javax.swing.JFrame;
+//import javax.swing.JPanel;
 
 public abstract class Player extends GameObject {
     // values that affect player movement
@@ -57,7 +63,6 @@ public abstract class Player extends GameObject {
     protected float flashlightOffset = 12;
 
     protected boolean isLocked = false;
-
     // stamina is how full the bar is: 1 = full, 0 = empty
     // update() runs Config.TARGET_FPS (60) times a second, so per-frame amounts are a second's worth divided by that
     protected static final float MAX_STAMINA = 1f;
@@ -232,7 +237,7 @@ public abstract class Player extends GameObject {
                 map.enhancedMapTiles.remove(sortedBlockedTiles2.get(j));
             }
         }
-       
+
         handleInventoryKeys();
         // playerWalking turns this back on if the player is sprinting this frame
         isSprinting = false;
