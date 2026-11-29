@@ -16,7 +16,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.util.Random;
 
-// Plays when the player dies: 2 to 10 seconds of black, then the monster that killed them
+// Plays when the player dies: the dead body in the frozen level, a fade to black,
+// 2 to 10 seconds of black, then the monster that killed them
 // lunges at the screen with a scream (jumpscare.wav), jitters and flickers, and fades out.
 // Everything is sized from the screen's width/height, so it fills the screen at any window size.
 public class JumpscareScreen extends Screen {
@@ -46,7 +47,10 @@ public class JumpscareScreen extends Screen {
     }
 
     // Timeline, in frames (the game runs at 60 frames a second)
-    private static final int MIN_BLACK_FRAMES = 2 * 60;   // black screen right after the hit: a random wait of
+    private static final int BODY_FRAMES = 90;        // the frozen level with the player's dead body, about 1.5 seconds
+    private static final int BODY_FADE_FRAMES = 40;   // then the level fades to black
+    private static final int BODY_END = BODY_FRAMES + BODY_FADE_FRAMES;
+    private static final int MIN_BLACK_FRAMES = 2 * 60;   // then a black screen: a random wait of
     private static final int MAX_BLACK_FRAMES = 10 * 60;  // 2 to 10 seconds, so the player never knows when it's coming
     private static final int LUNGE_FRAMES = 10;  // the monster rushes from full body to its face
     private static final int HOLD_FRAMES = 50;   // face fills the screen, shaking and flickering
@@ -160,7 +164,7 @@ public class JumpscareScreen extends Screen {
             image = dangerImage;
         }
         frame = 0;
-        scareStart = MIN_BLACK_FRAMES + random.nextInt(MAX_BLACK_FRAMES - MIN_BLACK_FRAMES + 1);
+        scareStart = BODY_END + MIN_BLACK_FRAMES + random.nextInt(MAX_BLACK_FRAMES - MIN_BLACK_FRAMES + 1);
         fadeStart = scareStart + LUNGE_FRAMES + HOLD_FRAMES;
         blackHoldStart = fadeStart + FADE_FRAMES;
         totalFrames = blackHoldStart + BLACK_HOLD_FRAMES;
@@ -175,6 +179,11 @@ public class JumpscareScreen extends Screen {
 
     public boolean isRunning() {
         return running;
+    }
+
+    // True while the frozen level (with the dead body) should be drawn underneath this screen
+    public boolean isShowingBody() {
+        return running && frame < BODY_END;
     }
 
     @Override
@@ -257,6 +266,15 @@ public class JumpscareScreen extends Screen {
     public void draw(GraphicsHandler graphicsHandler) {
         int screenWidth = ScreenManager.getScreenWidth();
         int screenHeight = ScreenManager.getScreenHeight();
+
+        // The dead body: PlayLevelScreen has already drawn the frozen level, this only fades it to black
+        if (isShowingBody()) {
+            if (frame >= BODY_FRAMES) {
+                float fade = (frame - BODY_FRAMES) / (float) BODY_FADE_FRAMES;
+                graphicsHandler.drawFilledRectangle(0, 0, screenWidth, screenHeight, new Color(0, 0, 0, Math.round(255 * fade)));
+            }
+            return;
+        }
 
         graphicsHandler.drawFilledRectangle(0, 0, screenWidth, screenHeight, Color.black);
         if (running == false || image == null) {

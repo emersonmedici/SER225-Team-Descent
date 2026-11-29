@@ -33,6 +33,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
     protected DarkScreen1 darkScreen1;
     protected DarkScreen2 darkScreen2;
     protected JumpscareScreen jumpscareScreen;
+    protected DeathScreen deathScreen;
 
     // TESTING ONLY: J plays the danger entity jumpscare, K plays the vent one (the level restarts after, like dying)
     // set to false before the final submission
@@ -104,10 +105,12 @@ public class PlayLevelScreen extends Screen implements GameListener {
         darkScreen2 = new DarkScreen2(this);
         // restarts the level once the jumpscare has finished playing
         // restarts the level once the jumpscare has finished playing, then fades the level in from black
+        // once the jumpscare has finished playing, show the death screen (restart or quit)
         jumpscareScreen = new JumpscareScreen(() -> {
-            onRestart();
-            levelFadeInFramesLeft = LEVEL_FADE_IN_FRAMES;
+            deathScreen.initialize();
+            playLevelScreenState = PlayLevelScreenState.DEATH_SCREEN;
         });
+        deathScreen = new DeathScreen(this);
 
         //adding this so it starts black
         playLevelScreenState = PlayLevelScreenState.DARK2;
@@ -177,6 +180,9 @@ public class PlayLevelScreen extends Screen implements GameListener {
             case JUMPSCARE:
                 jumpscareScreen.update();
                 break;
+            case DEATH_SCREEN:
+                deathScreen.update();
+                break;
         }
     }
 
@@ -203,6 +209,12 @@ public class PlayLevelScreen extends Screen implements GameListener {
         playLevelScreenState = PlayLevelScreenState.LEVEL_COMPLETED;
     }
 
+    // RESTART on the death screen: restart the level, fading it in from black
+    public void restartAfterDeath() {
+        onRestart();
+        levelFadeInFramesLeft = LEVEL_FADE_IN_FRAMES;
+    }
+
     @Override
     public void onRestart() {
         // Restart still returns to Level 1 with a fresh cat and empty inventory.
@@ -218,6 +230,8 @@ public class PlayLevelScreen extends Screen implements GameListener {
         }
         // cut the music, so the black wait is silent (the restarted level fades it back in)
         musicDirector.silenceUntilNextMap();
+        // swap the player for their dead body (the game is frozen from here, so nothing changes it back)
+        player.setCurrentAnimationName("DEAD");
         jumpscareScreen.start(monster);
         playLevelScreenState = PlayLevelScreenState.JUMPSCARE;
     }
@@ -338,7 +352,14 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 darkScreen2.draw(graphicsHandler);
                 break;
             case JUMPSCARE:
+                // first the frozen level with the dead body, which the jumpscare screen fades to black
+                if (jumpscareScreen.isShowingBody()) {
+                    map.draw(player, graphicsHandler);
+                }
                 jumpscareScreen.draw(graphicsHandler);
+                break;
+            case DEATH_SCREEN:
+                deathScreen.draw(graphicsHandler);
                 break;
         }
     }
@@ -359,6 +380,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
 
     // This enum represents the different states this screen can be in
     private enum PlayLevelScreenState {
-        RUNNING, LEVEL_COMPLETED, DARK, DARK2, JUMPSCARE
+        RUNNING, LEVEL_COMPLETED, DARK, DARK2, JUMPSCARE, DEATH_SCREEN
     }
 }
