@@ -31,7 +31,10 @@ public enum SoundEffect {
     // the world reacting to the player
     DOOR_OPEN("door_open", 0.6f, 0f),
     VENT_ENTER("vent_enter", 0.4f, 0f),
-    ELEVATOR("elevator", 0.8f, 0f);
+    ELEVATOR("elevator", 0.8f, 0f),
+
+    // the death jumpscare -- full volume, never positioned
+    JUMPSCARE("jumpscare", 1f, 0f);
 
     private final String fileName;
     private final float volume;

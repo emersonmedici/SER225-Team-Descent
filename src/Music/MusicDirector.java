@@ -43,9 +43,18 @@ public class MusicDirector {
     // where the nearest hunting threat was last seen -- the chase roar and outro come from here
     private Point lastThreatCenter;
 
+    // true after the player dies: all music is muted until the next map loads (the restarted level fades it back in)
+    private boolean silenced = false;
+
     public void update(Map map, Player player) {
         if (map != currentMap) {
             onMapChanged(map);
+        }
+
+        // dead: stay silent, and don't start any chase (no roar or outro) until the level restarts
+        if (silenced) {
+            applyVolumes();
+            return;
         }
 
         updateChaseState(map, player);
@@ -68,10 +77,24 @@ public class MusicDirector {
         chaseMix = 0f;
         mapFade = 0f;
         lastThreatCenter = null;
+        silenced = false;
+    }
+
+    // cuts all music right away (used when the player dies); the next map that loads brings it back, fading in
+    public void silenceUntilNextMap() {
+        silenced = true;
+        // reset straight to calm, NOT through the chase-ending code, so dying never plays the chase outro
+        isChasing = false;
+        lingerFramesLeft = 0;
+        chaseMix = 0f;
+        mapFade = 0f;
+        lastThreatCenter = null;
+        applyVolumes();
     }
 
     private void onMapChanged(Map map) {
         currentMap = map;
+        silenced = false;
 
         // only reload a track if the file is different -- after dying, the same song keeps going instead of restarting
         ambientTrack = swapTrack(ambientTrack, map.getAmbientTrack());
