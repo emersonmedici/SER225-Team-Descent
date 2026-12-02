@@ -6,6 +6,7 @@ import Engine.KeyLocker;
 import Engine.Keyboard;
 import Engine.Screen;
 import EnhancedMapTiles.CarriableObject;
+import Engine.ScreenManager;
 import Utils.Mouse;
 import Game.GameState;
 import Game.ScreenCoordinator;
@@ -20,6 +21,9 @@ import Music.MusicDirector;
 import Players.Cat;
 import Sound.SoundManager;
 import Utils.Direction;
+import Engine.GameWindow;
+
+import java.awt.Color;
 
 // This class is for when the RPG game is actually being played
 public class PlayLevelScreen extends Screen implements GameListener {
@@ -30,6 +34,17 @@ public class PlayLevelScreen extends Screen implements GameListener {
     protected WinScreen winScreen;
     protected DarkScreen1 darkScreen1;
     protected DarkScreen2 darkScreen2;
+    protected JumpscareScreen jumpscareScreen;
+    protected DeathScreen deathScreen;
+
+    // TESTING ONLY: J plays the danger entity jumpscare, K plays the vent one (the level restarts after, like dying)
+    // set to false before the final submission
+    private static final boolean JUMPSCARE_TEST_KEYS = true;
+    private final KeyLocker jumpscareTestKeyLocker = new KeyLocker();
+
+    // After a jumpscare, the restarted level fades in from black over this many frames (60 = 1 second)
+    private static final int LEVEL_FADE_IN_FRAMES = 60;
+    private int levelFadeInFramesLeft = 0;
     protected InventoryScreen inventoryScreen;
     protected ItemInspectionScreen itemInspectionScreen;
     private KeyLocker inspectionKeyLocker;
@@ -90,6 +105,14 @@ public class PlayLevelScreen extends Screen implements GameListener {
         winScreen = new WinScreen(this);
         darkScreen1 = new DarkScreen1(this);
         darkScreen2 = new DarkScreen2(this);
+        // restarts the level once the jumpscare has finished playing
+        // restarts the level once the jumpscare has finished playing, then fades the level in from black
+        // once the jumpscare has finished playing, show the death screen (restart or quit)
+        jumpscareScreen = new JumpscareScreen(() -> {
+            deathScreen.initialize();
+            playLevelScreenState = PlayLevelScreenState.DEATH_SCREEN;
+        });
+        deathScreen = new DeathScreen(this);
 
         //adding this so it starts black
         playLevelScreenState = PlayLevelScreenState.DARK2;
@@ -116,6 +139,9 @@ public class PlayLevelScreen extends Screen implements GameListener {
             inspectPressed = true;
         }
         if (playLevelScreenState == PlayLevelScreenState.RUNNING) {
+             if ((playLevelScreenState == PlayLevelScreenState.JUMPSCARE || playLevelScreenState == PlayLevelScreenState.DEATH_SCREEN) && GameWindow.getGameWindow().checkIfMgOpen()) {
+					GameWindow.getGameWindow().minigameCloser();
+             }
             if (itemInspectionScreen.isOpen()) {
                 itemInspectionScreen.update();
                 if (!itemInspectionScreen.isOpen()) {
@@ -134,6 +160,12 @@ public class PlayLevelScreen extends Screen implements GameListener {
         switch (playLevelScreenState) {
             // if level is "running" update player and map to keep game logic for the platformer level going
             case RUNNING:
+                if (levelFadeInFramesLeft > 0) {
+                    levelFadeInFramesLeft--;
+                }
+                if (JUMPSCARE_TEST_KEYS) {
+                    updateJumpscareTestKeys();
+                }
                 if (usePressed && !player.isLocked()) {
                     player.useEquippedItem();
                 }
@@ -152,6 +184,29 @@ public class PlayLevelScreen extends Screen implements GameListener {
             case DARK2:
                 darkScreen2.update();
                 break;
+            case JUMPSCARE:
+                jumpscareScreen.update();
+                break;
+            case DEATH_SCREEN:
+                deathScreen.update();
+                break;
+        }
+    }
+
+    // TESTING ONLY: plays a jumpscare when J or K is pressed (one press = one jumpscare)
+    private void updateJumpscareTestKeys() {
+        if (Keyboard.isKeyUp(Key.J)) {
+            jumpscareTestKeyLocker.unlockKey(Key.J);
+        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.J)) {
+            jumpscareTestKeyLocker.lockKey(Key.J);
+            onPlayerKilled(JumpscareScreen.Monster.DANGER);
+        }
+
+        if (Keyboard.isKeyUp(Key.K)) {
+            jumpscareTestKeyLocker.unlockKey(Key.K);
+        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.K)) {
+            jumpscareTestKeyLocker.lockKey(Key.K);
+            onPlayerKilled(JumpscareScreen.Monster.VENT);
         }
     }
 
@@ -173,12 +228,40 @@ public class PlayLevelScreen extends Screen implements GameListener {
         playLevelScreenState = PlayLevelScreenState.LEVEL_COMPLETED;
     }
 
+    // RESTART on the death screen: restart the level, fading it in from black
+    public void restartAfterDeath() {
+        onRestart();
+        levelFadeInFramesLeft = LEVEL_FADE_IN_FRAMES;
+    }
+
     @Override
     public void onRestart() {
         // Restart still returns to Level 1 with a fresh cat and empty inventory.
         System.out.println("Level completed!");
+        MiniGame.setIsCorrect(false);
+        MiniGame2.setWinGame(false);
         loadMap(new Level1NewMap(), PlayLevelScreenState.RUNNING, false);
     }
+    // the player was killed: freeze the game and play the jumpscare (it calls onRestart when it's done)
+    @Override
+    public void onPlayerKilled(JumpscareScreen.Monster monster) {
+        // both monsters check for death every frame, so only start it once
+        if (playLevelScreenState == PlayLevelScreenState.JUMPSCARE) {
+            return;
+        }
+
+        if (GameWindow.getGameWindow().checkIfMgOpen()) {
+            GameWindow.getGameWindow().minigameCloser();
+        }
+
+        // cut the music, so the black wait is silent (the restarted level fades it back in)
+        musicDirector.silenceUntilNextMap();
+        // swap the player for their dead body (the game is frozen from here, so nothing changes it back)
+        player.setCurrentAnimationName("DEAD");
+        jumpscareScreen.start(monster);
+        playLevelScreenState = PlayLevelScreenState.JUMPSCARE;
+    }
+
     //scene to start the prologue
     @Override
     public void onPrologueCutscene() {
@@ -279,6 +362,11 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 if (!map.getTextbox().isActive()) {
                     inventoryScreen.draw(graphicsHandler);
                 }
+                // fading in from black after a jumpscare
+                if (levelFadeInFramesLeft > 0) {
+                    int alpha = Math.round(255f * levelFadeInFramesLeft / LEVEL_FADE_IN_FRAMES);
+                    graphicsHandler.drawFilledRectangle(0, 0, ScreenManager.getScreenWidth(), ScreenManager.getScreenHeight(), new Color(0, 0, 0, alpha));
+                }
                 break;
             case LEVEL_COMPLETED:
                 winScreen.draw(graphicsHandler);
@@ -288,6 +376,16 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 break;
             case DARK2:
                 darkScreen2.draw(graphicsHandler);
+                break;
+            case JUMPSCARE:
+                // first the frozen level with the dead body, which the jumpscare screen fades to black
+                if (jumpscareScreen.isShowingBody()) {
+                    map.draw(player, graphicsHandler);
+                }
+                jumpscareScreen.draw(graphicsHandler);
+                break;
+            case DEATH_SCREEN:
+                deathScreen.draw(graphicsHandler);
                 break;
         }
     }
@@ -308,6 +406,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
 
     // This enum represents the different states this screen can be in
     private enum PlayLevelScreenState {
-        RUNNING, LEVEL_COMPLETED, DARK, DARK2
+        RUNNING, LEVEL_COMPLETED, DARK, DARK2, JUMPSCARE, DEATH_SCREEN
     }
 }

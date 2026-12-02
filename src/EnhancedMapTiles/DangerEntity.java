@@ -132,7 +132,8 @@ public class DangerEntity extends EnhancedMapTile implements Threat {
 
             if(player.getHealth() <= 0) {
                 for (GameListener listener : map.getListeners()) {
-                    listener.onRestart();
+                    // show the jumpscare first -- PlayLevelScreen restarts the level once it finishes
+                    listener.onPlayerKilled(Screens.JumpscareScreen.Monster.DANGER);
                     hasStarted = false;
                 }
             }

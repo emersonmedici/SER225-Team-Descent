@@ -3,6 +3,8 @@ package Level;
 public interface GameListener {
     void onWin();
     void onRestart();
+    // the player was just killed by this monster: plays the jumpscare, then restarts
+    void onPlayerKilled(Screens.JumpscareScreen.Monster monster);
     void onPrologueCutscene();
     void onPrologueGameplayStarted();
     void onPrologueCompleted();

@@ -1,7 +1,6 @@
 package Engine;
 
 import javax.swing.*;
-//import Screens.*;
 /*
  * The JFrame that holds the GamePanel
  * Just does some setup and exposes the gamePanel's screenManager to allow an external class to setup their own content and attach it to this engine.
@@ -11,6 +10,7 @@ public class GameWindow {
 	private JFrame gameWindow;
 	private GamePanel gamePanel;
 	private boolean isMinigameOpen = false;
+	private JPanel minigameCopy;
 
 	public GameWindow() {
 		mg = this;
@@ -34,6 +34,7 @@ public class GameWindow {
 			return;
 		}
 			isMinigameOpen = true;
+			minigameCopy = panel;
 			gamePanel.add(panel);
 			gamePanel.revalidate();
 			gamePanel.repaint();	
@@ -43,8 +44,11 @@ public class GameWindow {
 		return isMinigameOpen;
 	}
 
-	public void minigameCloser(JPanel panel) {
-		gamePanel.remove(panel);
+	public void minigameCloser() {
+		if(minigameCopy != null) {
+			gamePanel.remove(minigameCopy);
+			minigameCopy = null;
+		}
 		isMinigameOpen = false;
 		gamePanel.revalidate();
 		gamePanel.repaint();
@@ -53,6 +57,7 @@ public class GameWindow {
 	public static GameWindow getGameWindow() {
 		return mg;
 	}
+
 	// triggers the game loop to start as defined in the GamePanel class
 	public void startGame() {
 		gamePanel.startGame();

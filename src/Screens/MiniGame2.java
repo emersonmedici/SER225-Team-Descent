@@ -7,19 +7,53 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import Sound.SoundEffect;
 import Sound.SoundManager;
+import Level.Player;
 
 public class MiniGame2 {	
-    private JLabel loseLabel, winLabel, sLabel;
-	private JPanel losePanel, winPanel, sPanel, topPanel, midPanel, bottomPanel, mainPanel;
-	private JButton button, button2, button3, button4, button5, button6, button7, button8, button9;    
+    private JLabel infoLabel, nameLabel, loseLabel, winLabel, sLabel;
+	private JPanel infoPanel, losePanel, winPanel, sPanel, topPanel, midPanel, bottomPanel, mainPanel;
+	private JButton button, button2, button3, button4, button5, button6, button7, button8, button9, close;    
     private ImageIcon icon, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon9;
 	private int sCounter = 1;
 	private int clickCounter = 1;
 	private int[] placeHolder = new int[3];
 	private JButton[] buttonChoices;
 	private static boolean winGame;
+	GameWindow miniWindow = GameWindow.getGameWindow();
 
-    public MiniGame2(String frameTitle, int frameWidth, int frameHeight) {
+    public MiniGame2(String frameTitle, int frameWidth, int frameHeight){	
+		GridBagConstraints a = new GridBagConstraints();
+		a.gridx = 0;
+		a.gridy = 0;
+		a.anchor = GridBagConstraints.CENTER;
+		
+		GridBagConstraints k = new GridBagConstraints();
+		k.gridx = 0;
+		k.gridy = 1;
+		k.anchor = GridBagConstraints.CENTER;
+		k.insets = new Insets(15,0,0,0);
+		
+		GridBagConstraints l = new GridBagConstraints();
+		l.gridx = 0;
+		l.gridy = 2;
+		l.anchor = GridBagConstraints.CENTER;
+		l.insets = new Insets(5,0,0,0);
+	
+		GridBagConstraints m = new GridBagConstraints();
+		m.gridx = 0;
+		m.gridy = 3;
+		m.anchor = GridBagConstraints.CENTER;
+		
+		GridBagConstraints s = new GridBagConstraints();
+		s.gridx = 0;
+		s.gridy = 4;
+		s.anchor = GridBagConstraints.CENTER;
+
+		GridBagConstraints d = new GridBagConstraints();
+		d.gridx = 0;
+		d.gridy = 5;
+		d.anchor = GridBagConstraints.CENTER;
+		
 		topPanel = new JPanel();
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.X_AXIS));
         topPanel.setOpaque(true);
@@ -51,26 +85,17 @@ public class MiniGame2 {
 		loseLabel = new JLabel("You lost, try again!", SwingConstants.CENTER);
 		loseLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 		losePanel.add(loseLabel);
+		losePanel.setBackground(Color.WHITE);
 
-		GridBagConstraints k = new GridBagConstraints();
-		k.gridx = 0;
-		k.gridy = 0;
-		k.anchor = GridBagConstraints.CENTER;
+		nameLabel = new JLabel("Simon Says:", SwingConstants.CENTER);
+		nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 		
-		GridBagConstraints l = new GridBagConstraints();
-		l.gridx = 0;
-		l.gridy = 1;
-		l.anchor = GridBagConstraints.CENTER;
-	
-		GridBagConstraints m = new GridBagConstraints();
-		m.gridx = 0;
-		m.gridy = 2;
-		m.anchor = GridBagConstraints.CENTER;
-		
-		GridBagConstraints s = new GridBagConstraints();
-		s.gridx = 0;
-		s.gridy = 3;
-		s.anchor = GridBagConstraints.CENTER;
+		infoLabel = new JLabel("Click the buttons that light up");
+		infoPanel = new JPanel(); 
+		infoPanel.setBackground(Color.WHITE);       
+		infoPanel.setLayout(new GridBagLayout());
+		infoPanel.add(nameLabel, l);
+		infoPanel.add(infoLabel, m);
 
 		icon = new ImageIcon("Resources/Tile1.png");
 		button = new JButton (icon);
@@ -99,6 +124,8 @@ public class MiniGame2 {
 		icon9 = new ImageIcon("Resources/Hourglass.png");
 		button9 = new JButton (icon9);
 
+		close = new JButton("Close");
+
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
         button.setPreferredSize(new Dimension(80, 80));
         button.setMaximumSize(new Dimension(80, 80));
@@ -126,6 +153,9 @@ public class MiniGame2 {
 		button9.setAlignmentX(Component.CENTER_ALIGNMENT);
         button9.setPreferredSize(new Dimension(80, 80));
         button9.setMaximumSize(new Dimension(80, 80));	
+        close.setAlignmentX(Component.CENTER_ALIGNMENT);
+        close.setPreferredSize(new Dimension(40, 20));
+        close.setMaximumSize(new Dimension(40, 20));
 
 		topPanel.add(button);
 		topPanel.add(button2);
@@ -136,12 +166,15 @@ public class MiniGame2 {
 		bottomPanel.add(button7);
 		bottomPanel.add(button8);
 		bottomPanel.add(button9);
+
+		mainPanel.add(infoPanel, a);
 		mainPanel.add(sPanel, k);
 		mainPanel.add(topPanel, l);
 		mainPanel.add(midPanel, m);
 		mainPanel.add(bottomPanel, s);
+		mainPanel.add(close, d);
 
-		buttonChoices = new JButton[] {button, button2, button3, button4, button5, button6, button7, button8, button9};
+		buttonChoices = new JButton[] {button, button2, button3, button4, button5, button6, button7, button8, button9, close};
     	addButtonListener(button);
         addButtonListener(button2);
         addButtonListener(button3);
@@ -151,17 +184,24 @@ public class MiniGame2 {
         addButtonListener(button7);
         addButtonListener(button8);
         addButtonListener(button9);
+		addButtonListener(close);
 
         mainPanel.setVisible(true);
 		stageController(buttonChoices);
     }
 	
+	Player player;
+
     private void addButtonListener(JButton playerButton) {
         playerButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
+			public void actionPerformed(ActionEvent e) {
 				playerButtons(playerButton);
 				checkCorrect(playerButton, placeHolder);
+				if (playerButton == close) {
+					GameWindow miniWindow = GameWindow.getGameWindow();
+					miniWindow.minigameCloser();
+				}
             }
         });
     }
@@ -179,14 +219,14 @@ public class MiniGame2 {
 	public void checkCorrect (JButton playerButton, int[] placeHolder) {
 		GridBagConstraints n = new GridBagConstraints();
 		n.gridx = 0;
-		n.gridy = 4;
+		n.gridy = 6;
 		n.anchor = GridBagConstraints.CENTER;
 
 		playerButtons(playerButton);
 
 			if (clickCounter < sCounter && playerButton == buttonChoices[placeHolder[clickCounter -1]]) {
 				clickCounter++;
-			} else if (clickCounter == 3 && playerButton == buttonChoices[placeHolder[clickCounter-1]]){ //&& playerButton == buttonChoices[placeHolder[clickCounter-1]]){
+			} else if (clickCounter == 3 && playerButton == buttonChoices[placeHolder[clickCounter-1]]){
 				SoundManager.play(SoundEffect.PUZZLE_COMPLETE);
 				winPanel = new JPanel();  
 				winPanel.setBackground(Color.WHITE); 
@@ -206,7 +246,7 @@ public class MiniGame2 {
 
 				Timer timer2 = new Timer(1000, e -> { 
 					GameWindow miniWindow = GameWindow.getGameWindow();
-					miniWindow.minigameCloser(mainPanel);
+					miniWindow.minigameCloser();
 				});
 				timer2.start();
 				timer2.setRepeats(false);
@@ -222,7 +262,7 @@ public class MiniGame2 {
 					mainPanel.repaint();
 				});
 				buttonTimer.setRepeats(false);
-				buttonTimer.start();
+				buttonTimer.start();	
 			} else {
 				clearButtons();
 				mainPanel.add(losePanel, n);
@@ -345,15 +385,4 @@ public class MiniGame2 {
 	public JPanel getPanel() {
 		return mainPanel;
 	}
-	public static void main(String[] args) {
-    	MiniGame2 miniGame2 = new MiniGame2("Minigame 2", 500, 500);
-		JFrame frame = new JFrame("Minigame 2");
-		frame.setSize(500, 500);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-		frame.setLayout(new GridBagLayout());
-	    frame.add(miniGame2.getPanel());
-
-    	frame.setVisible(true);   
-	 }
 }
