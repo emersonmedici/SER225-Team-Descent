@@ -20,6 +20,14 @@ public class EndCutsceneScript extends Script {
         a.add(new LockPlayerScriptAction());
         //a.add(new WaitScriptAction(60));
 
+        a.add(new ScriptAction() {
+            @Override
+            public ScriptState execute() {
+                player.setFlashlightOn(false);
+                return ScriptState.COMPLETED;
+            }
+        });
+
         // Tyson runs down about 9 tiles (48 pixels each)
         a.add(new PlayerWalkScriptAction(Direction.DOWN, 10 * 48, 5));
 
