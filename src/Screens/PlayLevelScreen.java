@@ -35,11 +35,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
     protected JumpscareScreen jumpscareScreen;
     protected DeathScreen deathScreen;
 
-    // TESTING ONLY: J plays the danger entity jumpscare, K plays the vent one (the level restarts after, like dying)
-    // set to false before the final submission
-    private static final boolean JUMPSCARE_TEST_KEYS = true;
-    private final KeyLocker jumpscareTestKeyLocker = new KeyLocker();
-
     // After a jumpscare, the restarted level fades in from black over this many frames (60 = 1 second)
     private static final int LEVEL_FADE_IN_FRAMES = 60;
     private int levelFadeInFramesLeft = 0;
@@ -157,9 +152,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 if (levelFadeInFramesLeft > 0) {
                     levelFadeInFramesLeft--;
                 }
-                if (JUMPSCARE_TEST_KEYS) {
-                    updateJumpscareTestKeys();
-                }
                 if (usePressed && !player.isLocked()) {
                     player.useEquippedItem();
                 }
@@ -183,23 +175,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
             case DEATH_SCREEN:
                 deathScreen.update();
                 break;
-        }
-    }
-
-    // TESTING ONLY: plays a jumpscare when J or K is pressed (one press = one jumpscare)
-    private void updateJumpscareTestKeys() {
-        if (Keyboard.isKeyUp(Key.J)) {
-            jumpscareTestKeyLocker.unlockKey(Key.J);
-        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.J)) {
-            jumpscareTestKeyLocker.lockKey(Key.J);
-            onPlayerKilled(JumpscareScreen.Monster.DANGER);
-        }
-
-        if (Keyboard.isKeyUp(Key.K)) {
-            jumpscareTestKeyLocker.unlockKey(Key.K);
-        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.K)) {
-            jumpscareTestKeyLocker.lockKey(Key.K);
-            onPlayerKilled(JumpscareScreen.Monster.VENT);
         }
     }
 
