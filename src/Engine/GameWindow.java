@@ -10,6 +10,7 @@ public class GameWindow {
 	private JFrame gameWindow;
 	private GamePanel gamePanel;
 	private boolean isMinigameOpen = false;
+	private JPanel minigameCopy;
 
 	public GameWindow() {
 		mg = this;
@@ -31,6 +32,7 @@ public class GameWindow {
 			return;
 		}
 			isMinigameOpen = true;
+			minigameCopy = panel;
 			gamePanel.add(panel);
 			gamePanel.revalidate();
 			gamePanel.repaint();	
@@ -40,8 +42,11 @@ public class GameWindow {
 		return isMinigameOpen;
 	}
 
-	public void minigameCloser(JPanel panel) {
-		gamePanel.remove(panel);
+	public void minigameCloser() {
+		if(minigameCopy != null) {
+			gamePanel.remove(minigameCopy);
+			minigameCopy = null;
+		}
 		isMinigameOpen = false;
 		gamePanel.revalidate();
 		gamePanel.repaint();
