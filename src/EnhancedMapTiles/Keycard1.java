@@ -39,7 +39,7 @@ public class Keycard1 extends CarriableObject {
     @Override
     public String[] getInspectionDialogue() {
         return new String[] {
-            "Tyson: It's Jack's key card! Oh my god, his face looks exactly like… Dave?",
+            "Tyson: It's Jack's key card! Oh my god, his face looks\nexactly like… Dave?",
         };
     }
 }

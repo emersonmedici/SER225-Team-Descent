@@ -270,8 +270,8 @@ public class PlayLevelScreen extends Screen implements GameListener {
     @Override
     public void onPrologueCutscene() {
         System.out.println("Level completed!");
-        //loadMap(new ProlougeCutsceneMap(), PlayLevelScreenState.RUNNING, true);
-        loadMap(new EndCutsceneMap(), PlayLevelScreenState.RUNNING, true);
+        loadMap(new ProlougeCutsceneMap(), PlayLevelScreenState.RUNNING, true);
+        //loadMap(new EndCutsceneMap(), PlayLevelScreenState.RUNNING, true);
     }
 
     //scene to start the prologue
