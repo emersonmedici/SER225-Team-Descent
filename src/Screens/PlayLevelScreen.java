@@ -1,13 +1,13 @@
 package Screens;
 
+import Engine.GameWindow;
 import Engine.GraphicsHandler;
 import Engine.Key;
 import Engine.KeyLocker;
 import Engine.Keyboard;
 import Engine.Screen;
-import EnhancedMapTiles.CarriableObject;
 import Engine.ScreenManager;
-import Utils.Mouse;
+import EnhancedMapTiles.CarriableObject;
 import Game.GameState;
 import Game.ScreenCoordinator;
 import Level.*;
@@ -21,10 +21,8 @@ import Music.MusicDirector;
 import Players.Cat;
 import Sound.SoundManager;
 import Utils.Direction;
-import Engine.GameWindow;
-
+import Utils.Mouse;
 import java.awt.Color;
-
 // This class is for when the RPG game is actually being played
 public class PlayLevelScreen extends Screen implements GameListener {
     protected ScreenCoordinator screenCoordinator;
