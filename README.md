@@ -1,22 +1,22 @@
 # SER225 RPG Game
 
 ## What is this?
-This is a game created for Quinnipiac's SER225 Agile Development class.
-Students will be paired up in teams for an entire semester, and will utilize agile development to work further on this game.
-This usually involves adding features and fixing bugs (I'm sure there are bugs...)
+
+Descencion is a horror based game where the player must navigate through a facility, completing puzzles, and escaping without dying. This game was created from Team Descent. Descencion was created in fall 2026 semester. The game has cool lighting systems, puzzles, dialouge, lore, enemies, and items to collect throughout the levels. There are two main gameplay levels, as well as some prolouge levels to introduce the player to the game. 
 
 ## How to run this project?
-I did not use any external libraries for this, so you can clone this repo as is and run it out of the box with Java (min version 8).
-I recommend using a tool such as Visual Studio Code or IntelliJ to run this game.
 
-The main method for the game is in the `Game` package > `Game.java` file.<br>
-The main method for the map editor is in the `MapEditor` package > `MapEditor.java` file.
+Using the project folder
+Currently using Java version 25.0.5. From the main project folder, go to src -> Game -> and Game.java. Run the main method to start the game. Use Visual Studio to run the game. 
 
-## Documentation
-This project includes a GitHub pages website in the `docs` folder where the documentation resides.<br>
-It can be accessed at [https://a-r-t.github.io/SER-225-Game-RPG/](https://a-r-t.github.io/SER-225-Game-RPG/).
+Using the jar file
+To open the game, you can double click the jar file in a file explorer to start the game. Or in command prompt, go to the location of the jar file, and run the command: java -jar SER225-Team-Descent.jar
 
-Changes to content in the `docs` folder will not show up on the website unless they are pushed to the `master` branch.
 
 ## Credits
-**Alex Thimineur**: Programmed the game, made the art.
+**Patrick Wood**: Programmed the enemies in the game. Designed level 2. Did art for player and enemies. 
+**Rich Zheng**: Programmed player inventory with UI, Pickup/Drop items and able to interact with them. 
+**Santiago Mora-Parmalee**: Implemented lighting sytem, music, sound effects, UI for heatlh and stamina bar, prolouge and level 1 design. 
+**Emerson Medici**: Created the lore for the game, and implemented the dialogue. Also created cutscenes, title screen with instructions, and level transitions. 
+**Jesika Dragoj**: Created the two main minigames/puzzles for the game, as well as creating the UI and other ease of use features for the minigames, revamping the tileset for prolouge, and player movement. 
+

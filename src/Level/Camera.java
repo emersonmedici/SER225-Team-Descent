@@ -245,6 +245,17 @@ public class Camera extends Rectangle {
         */
     }
 
+    // tiles and NPCs with no player, the credits which use a map as a backdrop
+    public void drawWithoutPlayer(GraphicsHandler graphicsHandler) {
+        drawMapTilesBottomLayer(graphicsHandler);
+        for (NPC npc : activeNPCs) {
+            if (containsDraw(npc)) {
+                npc.draw(graphicsHandler);
+            }
+        }
+        drawMapTilesTopLayer(graphicsHandler);
+    }
+
 
     // checks if a game object's position falls within the camera's current radius
     public boolean containsUpdate(GameObject gameObject) {

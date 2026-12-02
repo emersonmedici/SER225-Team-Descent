@@ -23,26 +23,26 @@ public class ParkedCar extends NPC {
         return new HashMap<String, Frame[]>() {{
             put("STAND_LEFT", new Frame[] {
                 new FrameBuilder(spriteSheet.getSprite(0, 6))
-                    .withScale(2)
+                    .withScale(3)
                     .withBounds(12, 20, 30, 20)
                     .build()
             });
             put("STAND_RIGHT", new Frame[] {
                 new FrameBuilder(spriteSheet.getSprite(0, 6))
-                    .withScale(2)
+                    .withScale(3)
                     .withBounds(12, 20, 30, 20)
                     .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
                     .build()
             });
             put("WALK_LEFT", new Frame[] {
                 new FrameBuilder(spriteSheet.getSprite(0, 6))
-                    .withScale(2)
-                    .withBounds(12, 20, 30, 20)
+                    .withScale(3)
+                    .withBounds(8, 20, 30, 20)
                     .build()
             });
             put("WALK_RIGHT", new Frame[] {
                 new FrameBuilder(spriteSheet.getSprite(0, 6))
-                    .withScale(2)
+                    .withScale(3)
                     .withBounds(12, 20, 30, 20)
                     .withImageEffect(ImageEffect.FLIP_HORIZONTAL)
                     .build()

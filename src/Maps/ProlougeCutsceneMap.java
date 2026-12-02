@@ -39,10 +39,7 @@ public class ProlougeCutsceneMap extends Map {
     public ArrayList<NPC> loadNPCs() {
         ArrayList<NPC> npcs = new ArrayList<>();
 
-        Car car = new Car(
-                4,
-                getMapTile(15, 35).getLocation().subtractX(20)
-        );
+        Car car = new Car( 4, getMapTile(15, 34).getLocation().subtractX(20));
         car.setInteractScript(new DaveScript());
         npcs.add(car);
 

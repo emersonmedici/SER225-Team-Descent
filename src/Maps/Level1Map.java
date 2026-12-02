@@ -35,7 +35,9 @@ public class Level1Map extends Map {
     //     this.screen = screen;
     // }
 
-
+    private Keycard1 keycard;
+    private JournalEntry6 journalEntry6;
+    private boolean journalEntry6Revealed;
 
     private DangerEntity dangerEntity;
 
@@ -78,10 +80,15 @@ public class Level1Map extends Map {
         // Journal entries
         enhancedMapTiles.add(new JournalEntry4(getMapTile(104, 62).getLocation())); // Room 6, near puzzle.
         enhancedMapTiles.add(new JournalEntry5(getMapTile(44, 74).getLocation())); // Room 10, near puzzle.
-        enhancedMapTiles.add(new JournalEntry6(getMapTile(93, 38).getLocation())); // End room, below exit trigger.
+        //enhancedMapTiles.add(new JournalEntry6(getMapTile(93, 38).getLocation())); // End room, below exit trigger.
+        journalEntry6 = new JournalEntry6(getMapTile(93, 38).getLocation()); // End room, below exit trigger.
+        journalEntry6.setIsHidden(true); // stays hidden until the key card is picked up
+        journalEntry6Revealed = false;
+        enhancedMapTiles.add(journalEntry6);
         enhancedMapTiles.add(new JournalEntry7(getMapTile(85, 97).getLocation())); // Starting room 1.
 
-        Keycard1 keycard = new Keycard1(getMapTile(44, 68).getLocation());
+        //Keycard1 keycard = new Keycard1(getMapTile(44, 68).getLocation());
+        keycard = new Keycard1(getMapTile(44, 68).getLocation());
         enhancedMapTiles.add(keycard);
 
         PushableRock pushableRock = new PushableRock(getMapTile(2, 7).getLocation());
@@ -96,7 +103,7 @@ public class Level1Map extends Map {
         BlockedWallTile wall3 = new BlockedWallTile(getMapTile(78, 98).getLocation());
         enhancedMapTiles.add(wall3);
 
-        BlockedWallTile wall17 = new BlockedWallTile(getMapTile(94, 94).getLocation(), "UnlockWallX.png");
+        BlockedWallTile wall17 = new BlockedWallTile(getMapTile(94, 94).getLocation(), "Resources/UnlockWallX.png");
         enhancedMapTiles.add(wall17);
         
         BlockedWallTile wall18 = new BlockedWallTile(getMapTile(106, 84).getLocation());
@@ -474,9 +481,17 @@ public class Level1Map extends Map {
 
     }
 
+    private void updateJournalEntry6() {
+        if (!journalEntry6Revealed && keycard.isCarried()) {
+            journalEntry6.setIsHidden(false);
+            journalEntry6Revealed = true;
+        }
+    }
+
     @Override 
     public void update(Player player) {
         super.update(player);
+        updateJournalEntry6();
         updateDangerStage(player);
     }
 

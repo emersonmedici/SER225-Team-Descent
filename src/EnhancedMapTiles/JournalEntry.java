@@ -35,7 +35,7 @@ public abstract class JournalEntry extends CarriableObject {
     public boolean isInspectable() { return true; }
 
     @Override
-    public String getInspectionTitle() { return "Journal entry " + entryNumber; }
+    public String getInspectionTitle() { return "Journal Entry " + entryNumber; }
 
     @Override
     public SoundEffect getPickupSound() { return SoundEffect.PAPER_PICKUP; }
@@ -43,7 +43,7 @@ public abstract class JournalEntry extends CarriableObject {
     @Override
     public BufferedImage getInspectionImage() {
         if (inspectionImage == null) {
-            inspectionImage = ImageLoader.load("Resources/JournalEntry" + entryNumber + ".png");
+            inspectionImage = ImageLoader.load("Resources/JournalNote" + entryNumber + ".png");
         }
         return inspectionImage;
     }

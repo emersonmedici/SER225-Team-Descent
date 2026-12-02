@@ -205,14 +205,13 @@ public class MiniGame2 {
 
     private void addButtonListener(JButton playerButton) {
         playerButton.addActionListener(new ActionListener() {
-            //@Override
-            Player player;
+            @Override
 			public void actionPerformed(ActionEvent e) {
 				playerButtons(playerButton);
 				checkCorrect(playerButton, placeHolder);
-				if (playerButton == close || player.getHealth() == 0) {
+				if (playerButton == close) {
 					GameWindow miniWindow = GameWindow.getGameWindow();
-					miniWindow.minigameCloser(mainPanel);
+					miniWindow.minigameCloser();
 				}
             }
         });
@@ -258,7 +257,7 @@ public class MiniGame2 {
 
 				Timer timer2 = new Timer(1000, e -> { 
 					GameWindow miniWindow = GameWindow.getGameWindow();
-					miniWindow.minigameCloser(mainPanel);
+					miniWindow.minigameCloser();
 				});
 				timer2.start();
 				timer2.setRepeats(false);
@@ -397,15 +396,4 @@ public class MiniGame2 {
 	public JPanel getPanel() {
 		return mainPanel;
 	}
-	public static void main(String[] args) {
-    	MiniGame2 miniGame2 = new MiniGame2("Minigame 2", 500, 500);
-		JFrame frame = new JFrame("Minigame 2");
-		frame.setSize(500, 500);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-		frame.setLayout(new GridBagLayout());
-	    frame.add(miniGame2.getPanel());
-
-    	frame.setVisible(true);   
-	 }
 }

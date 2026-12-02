@@ -35,4 +35,11 @@ public class Keycard1 extends CarriableObject {
         return new GameObject(x, y, new FrameBuilder(spriteSheet.getSubImage(0, 0))
                 .withScale(1).build());
     }
+
+    @Override
+    public String[] getInspectionDialogue() {
+        return new String[] {
+            "Tyson: It's Jack's key card! Oh my god, his face looks\nexactly like… Dave?",
+        };
+    }
 }

@@ -1,7 +1,6 @@
 package Engine;
 
 import Utils.Colors;
-
 import java.awt.*;
 
 /*
@@ -15,8 +14,8 @@ public class Config {
     // music and sounds are loaded from inside the game (the Resources folder is a resource root), so they work in a jar too
     public static final String MUSIC_PATH = "Resources/Music/";
     public static final String SOUNDS_PATH = "Resources/Sounds/";
-    public static final int GAME_WINDOW_WIDTH = 800;
-    public static final int GAME_WINDOW_HEIGHT = 605;
+    public static final int GAME_WINDOW_WIDTH = 1920; //changed from 800 to 1920
+    public static final int GAME_WINDOW_HEIGHT = 1080; //changed from 605 to 1080
     public static final Color TRANSPARENT_COLOR = Colors.MAGENTA;
 
     // POWER_SAVER does not hog CPU as much, but can potentially stutter/lag on lower end computers if they cannot handle reaching the target FPS
