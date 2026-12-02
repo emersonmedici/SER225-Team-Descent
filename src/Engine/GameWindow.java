@@ -10,16 +10,19 @@ public class GameWindow {
 	private JFrame gameWindow;
 	private GamePanel gamePanel;
 	private boolean isMinigameOpen = false;
+	private JPanel minigameCopy;
 
 	public GameWindow() {
 		mg = this;
 		gameWindow = new JFrame("Game");
+		gameWindow.setUndecorated(true); //removes borders
 		gamePanel = new GamePanel();
 		gamePanel.setFocusable(true);
 		gamePanel.requestFocusInWindow();
 		gameWindow.setContentPane(gamePanel);
 		gameWindow.setResizable(false);
-		gameWindow.setSize(Config.GAME_WINDOW_WIDTH, Config.GAME_WINDOW_HEIGHT);
+		//gameWindow.setSize(Config.GAME_WINDOW_WIDTH, Config.GAME_WINDOW_HEIGHT);
+		gameWindow.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		gameWindow.setLocationRelativeTo(null);
 		gameWindow.setVisible(true);
 		gameWindow.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // it'd be nice if this actually worked more than 1/3rd of the time
@@ -31,6 +34,7 @@ public class GameWindow {
 			return;
 		}
 			isMinigameOpen = true;
+			minigameCopy = panel;
 			gamePanel.add(panel);
 			gamePanel.revalidate();
 			gamePanel.repaint();	
@@ -40,8 +44,11 @@ public class GameWindow {
 		return isMinigameOpen;
 	}
 
-	public void minigameCloser(JPanel panel) {
-		gamePanel.remove(panel);
+	public void minigameCloser() {
+		if(minigameCopy != null) {
+			gamePanel.remove(minigameCopy);
+			minigameCopy = null;
+		}
 		isMinigameOpen = false;
 		gamePanel.revalidate();
 		gamePanel.repaint();
