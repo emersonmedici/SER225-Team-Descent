@@ -20,6 +20,7 @@ public class ItemInspectionScreen extends Screen {
     private Font controlsFont;
     private KeyLocker keyLocker;
     private boolean open;
+    private CarriableObject item; //to remember what item was opened
 
     @Override
     public void initialize() {
@@ -32,6 +33,7 @@ public class ItemInspectionScreen extends Screen {
 
     public void open(CarriableObject item) {
         if (item == null || !item.isInspectable()) return;
+        this.item = item;  //store which item the player looked at in item
         image = item.getInspectionImage();
         title = item.getInspectionTitle();
         open = true;
@@ -41,6 +43,8 @@ public class ItemInspectionScreen extends Screen {
 
     public boolean isOpen() { return open; }
 
+    public CarriableObject getItem() { return item; } //get which item the player inspected
+
     @Override
     public void update() {
         for (Key key : new Key[] {Key.E, Key.ESC}) {
@@ -48,6 +52,7 @@ public class ItemInspectionScreen extends Screen {
             else if (!keyLocker.isKeyLocked(key)) {
                 open = false;
                 keyLocker.lockKey(key);
+                //System.out.println("test");
             }
         }
     }

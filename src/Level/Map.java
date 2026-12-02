@@ -101,12 +101,15 @@ public abstract class Map {
     // (a level with no danger can show just the stamina bar, since the player can still sprint there)
     protected boolean showHealthUI = false;
     protected boolean showStaminaUI = false;
+    protected boolean showInventoryUI = true;
     protected HealthUI healthUI = new HealthUI();
 
     public boolean isShowHealthUI() { return showHealthUI; }
     public void setShowHealthUI(boolean showHealthUI) { this.showHealthUI = showHealthUI; }
     public boolean isShowStaminaUI() { return showStaminaUI; }
     public void setShowStaminaUI(boolean showStaminaUI) { this.showStaminaUI = showStaminaUI; }
+    public boolean isShowInventoryUI() { return showInventoryUI; }
+    public void setShowInventoryUI(boolean showInventoryUI) { this.showInventoryUI = showInventoryUI; }
     protected ArrayList<Light> lights = new ArrayList<>();
     protected float ambientDarkness = 0f;
     protected Color ambientColor = new Color(10, 10, 26);
@@ -122,9 +125,11 @@ public abstract class Map {
     // music: file names inside Resources/Music/, set by each map's constructor -- null means silence
     protected String ambientTrack = null;
     protected String chaseTrack = null;
+    protected float musicFadeInSeconds = 3f; 
 
     public String getAmbientTrack() { return ambientTrack; }
     public String getChaseTrack() { return chaseTrack; }
+    public float getMusicFadeInSeconds() { return musicFadeInSeconds; }
     
 
     public Map(String mapFileName, Tileset tileset) {
@@ -800,6 +805,11 @@ public abstract class Map {
 
 public void draw(GraphicsHandler graphicsHandler) {
     camera.draw(graphicsHandler);
+    drawLighting(graphicsHandler, lights);
+}
+
+public void drawBackdrop(GraphicsHandler graphicsHandler) {
+    camera.drawWithoutPlayer(graphicsHandler);
     drawLighting(graphicsHandler, lights);
 }
 

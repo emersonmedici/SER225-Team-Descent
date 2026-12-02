@@ -11,8 +11,11 @@ import Game.GameState;
 import Game.ScreenCoordinator;
 import Level.*;
 import Maps.Cutscene1Map;
+import Maps.EndCutsceneMap;
+import Maps.NewMapChase;
 import Maps.Level1Map;
 import Maps.Level1NewMap;
+import Maps.NewMapChase;
 import Maps.NothingMap;
 import Maps.ProlougeCutsceneMap;
 import Maps.ProlougeMap;
@@ -20,6 +23,8 @@ import Music.MusicDirector;
 import Players.Cat;
 import Sound.SoundManager;
 import Utils.Direction;
+
+import Scripts.SimpleTextScript;
 
 import java.awt.Color;
 
@@ -43,6 +48,8 @@ public class PlayLevelScreen extends Screen implements GameListener {
     // After a jumpscare, the restarted level fades in from black over this many frames (60 = 1 second)
     private static final int LEVEL_FADE_IN_FRAMES = 60;
     private int levelFadeInFramesLeft = 0;
+    //private int endingFrames = 0;
+    private boolean endingInProgress = false;
     protected InventoryScreen inventoryScreen;
     protected ItemInspectionScreen itemInspectionScreen;
     private KeyLocker inspectionKeyLocker;
@@ -107,8 +114,13 @@ public class PlayLevelScreen extends Screen implements GameListener {
         // restarts the level once the jumpscare has finished playing, then fades the level in from black
         // once the jumpscare has finished playing, show the death screen (restart or quit)
         jumpscareScreen = new JumpscareScreen(() -> {
-            deathScreen.initialize();
-            playLevelScreenState = PlayLevelScreenState.DEATH_SCREEN;
+            if (endingInProgress) {
+                musicDirector.stop();
+                screenCoordinator.setGameState(GameState.CREDITS);
+            } else {
+                deathScreen.initialize();
+                playLevelScreenState = PlayLevelScreenState.DEATH_SCREEN;
+            }
         });
         deathScreen = new DeathScreen(this);
 
@@ -141,11 +153,15 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 itemInspectionScreen.update();
                 if (!itemInspectionScreen.isOpen()) {
                     player.suppressInspectionInputsUntilRelease();
+                    String[] lines = itemInspectionScreen.getItem().getInspectionDialogue();
+                    if (lines != null) {
+                        player.lock();
+                        map.setActiveScript(new SimpleTextScript(lines));
+                    }
                 }
                 return;
             }
-            if (inspectPressed && !player.isLocked() && !map.getTextbox().isActive()
-                    && map.getActiveScript() == null) {
+            if (inspectPressed && !player.isLocked() && !map.getTextbox().isActive() && map.getActiveScript() == null) {
                 itemInspectionScreen.open(player.getCarriedObject());
                 if (itemInspectionScreen.isOpen()) return;
             }
@@ -183,6 +199,13 @@ public class PlayLevelScreen extends Screen implements GameListener {
             case DEATH_SCREEN:
                 deathScreen.update();
                 break;
+            case ENDING:
+            //endingFrames++;
+            //if (endingFrames > 170) {
+                musicDirector.stop();
+                screenCoordinator.setGameState(GameState.CREDITS);
+            //}
+            break;
         }
     }
 
@@ -236,11 +259,20 @@ public class PlayLevelScreen extends Screen implements GameListener {
         playLevelScreenState = PlayLevelScreenState.JUMPSCARE;
     }
 
+    @Override
+    public void onEndingDeath() {
+        endingInProgress = true;
+        musicDirector.silenceUntilNextMap();
+        jumpscareScreen.startImmediately(JumpscareScreen.Monster.DANGER);
+        playLevelScreenState = PlayLevelScreenState.JUMPSCARE;
+    }
+
     //scene to start the prologue
     @Override
     public void onPrologueCutscene() {
         System.out.println("Level completed!");
-        loadMap(new ProlougeCutsceneMap(), PlayLevelScreenState.RUNNING, true);
+        //loadMap(new ProlougeCutsceneMap(), PlayLevelScreenState.RUNNING, true);
+        loadMap(new EndCutsceneMap(), PlayLevelScreenState.RUNNING, true);
     }
 
     //scene to start the prologue
@@ -299,7 +331,14 @@ public class PlayLevelScreen extends Screen implements GameListener {
     public void onLevel2Completed() {
         System.out.println("Level completed!");
         // Keep the current placeholder destination until Level 3 is ready.
-        loadMap(new ProlougeMap(), PlayLevelScreenState.RUNNING, true);
+        loadMap(new NewMapChase(), PlayLevelScreenState.RUNNING, true);
+    }
+
+    @Override
+    public void onEnterFinalCutscene() {
+        System.out.println("Level completed!");
+        //loadMap(new ProlougeCutsceneMap(), PlayLevelScreenState.RUNNING, true);
+        loadMap(new EndCutsceneMap(), PlayLevelScreenState.RUNNING, true);
     }
 
     private void loadMap(Map nextMap, PlayLevelScreenState state, boolean keepPlayer) {
@@ -333,7 +372,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
                     break;
                 }
                 // draws the inventory screen only when there is no textboxes (avoids blocking out cutscenes and stuff)
-                if (!map.getTextbox().isActive()) {
+                if (!map.getTextbox().isActive() && map.isShowInventoryUI()) {
                     inventoryScreen.draw(graphicsHandler);
                 }
                 // fading in from black after a jumpscare
@@ -361,6 +400,12 @@ public class PlayLevelScreen extends Screen implements GameListener {
             case DEATH_SCREEN:
                 deathScreen.draw(graphicsHandler);
                 break;
+            case ENDING:
+                map.draw(player, graphicsHandler);
+                //int endAlpha = Math.max(0, Math.min(255, (endingFrames - 90) * 255 / 40));
+                graphicsHandler.drawFilledRectangle(0, 0, ScreenManager.getScreenWidth(),
+                    ScreenManager.getScreenHeight(), new Color(0, 0, 0));
+                break;
         }
     }
 
@@ -380,6 +425,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
 
     // This enum represents the different states this screen can be in
     private enum PlayLevelScreenState {
-        RUNNING, LEVEL_COMPLETED, DARK, DARK2, JUMPSCARE, DEATH_SCREEN
+        RUNNING, LEVEL_COMPLETED, DARK, DARK2, JUMPSCARE, DEATH_SCREEN, ENDING
     }
 }

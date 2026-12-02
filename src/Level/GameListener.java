@@ -13,4 +13,6 @@ public interface GameListener {
     void onLevel1Completed();
     void onLevel2Completed();
     void onLobbyTraversedTest();
+    void onEndingDeath();
+    void onEnterFinalCutscene();
 }

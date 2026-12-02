@@ -4,6 +4,7 @@ import Engine.*;
 import Game.GameState;
 import Game.ScreenCoordinator;
 import Level.Map;
+import Maps.CreditsMap;
 import Maps.TitleScreenMap;
 import SpriteFont.SpriteFont;
 
@@ -25,11 +26,12 @@ public class CreditsScreen extends Screen {
     @Override
     public void initialize() {
         // setup graphics on screen (background map, spritefont text)
-        background = new TitleScreenMap();
+        background = new CreditsMap();
         background.setAdjustCamera(false);
-        creditsLabel = new SpriteFont("Credits", 15, 7, "Times New Roman", 30, Color.white);
-        createdByLabel = new SpriteFont("Created by Alex Thimineur", 130, 121, "Times New Roman", 20, Color.white);
-        returnInstructionsLabel = new SpriteFont("Press Space to return to the menu", 20, 532, "Times New Roman", 30, Color.white);
+        background.getCamera().setLocation(190, 1390);  
+        creditsLabel = new SpriteFont("DESCENSION", 15, 7, "Arial", 60, new Color(175, 0, 0));
+        createdByLabel = new SpriteFont("CREATED BY:\nAlex Thimineur\nRich Zheng\nSantiago Mora-Parmalee\nJesika Dragoj\nPatrick Wood\nEmerson Medici", 15, 90, "Arial", 20, new Color(150, 0, 0));
+        returnInstructionsLabel = new SpriteFont("PRESS SPACE TO RETURN TO THE MENU", 380, 532, "Arial", 20, new Color(255, 255, 255));
         keyLocker.lockKey(Key.SPACE);
     }
 
@@ -47,9 +49,10 @@ public class CreditsScreen extends Screen {
     }
 
     public void draw(GraphicsHandler graphicsHandler) {
-        background.draw(graphicsHandler);
+        background.drawBackdrop(graphicsHandler);
+        //background.draw(graphicsHandler);
         creditsLabel.draw(graphicsHandler);
-        createdByLabel.draw(graphicsHandler);
+        createdByLabel.drawWithParsedNewLines(graphicsHandler, 6);
         returnInstructionsLabel.draw(graphicsHandler);
     }
 }

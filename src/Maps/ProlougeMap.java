@@ -38,17 +38,18 @@ public class ProlougeMap extends Map {
     public ArrayList<NPC> loadNPCs() {
         ArrayList<NPC> npcs = new ArrayList<>();
 
-        // The car stays where Dave used to be drawn as a car
-        Point carLocation = getMapTile(15, 35).getLocation().subtractX(200);
-        ParkedCar car = new ParkedCar(5, carLocation);
-        npcs.add(car);
+        Point carLocation = getMapTile(15, 34).getLocation().subtractX(200);
 
         // Dave stands just right of the car (the car is 128px wide) and keeps his talk script
-        Dave dave = new Dave(4, carLocation.addX(0).addY(85));
+        Dave dave = new Dave(4, carLocation.addX(0).addY(100));
         dave.setInteractScript(new DaveScript());
         // Dave turns to look at the player as they move around
         dave.setFacesPlayer(true);
         npcs.add(dave);
+
+        // The car stays where Dave used to be drawn as a car
+        ParkedCar car = new ParkedCar(5, carLocation);
+        npcs.add(car);
 
         return npcs;
     }

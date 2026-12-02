@@ -22,6 +22,8 @@ import java.util.Random;
 // Everything is sized from the screen's width/height, so it fills the screen at any window size.
 public class JumpscareScreen extends Screen {
 
+    private boolean showBody = true;  //used in final cutscene
+
     // Which monster killed the player
     public enum Monster {
         // image, frame size in the sheet, and where its face is in the frame (in sprite pixels) so the lunge zooms onto it
@@ -175,6 +177,17 @@ public class JumpscareScreen extends Screen {
         showDave = false;
         backgroundColor = Color.black;
         running = true;
+        showBody = true;
+    }
+
+    // Starts the scare right away without the fade to black and corpse for the final cutscene
+    public void startImmediately(Monster monster) {
+        start(monster);   // sets everything up the normal way first
+        showBody = false;
+        scareStart = 0;
+        fadeStart = scareStart + LUNGE_FRAMES + HOLD_FRAMES;
+        blackHoldStart = fadeStart + FADE_FRAMES;
+        totalFrames = blackHoldStart + BLACK_HOLD_FRAMES;
     }
 
     public boolean isRunning() {
@@ -183,7 +196,7 @@ public class JumpscareScreen extends Screen {
 
     // True while the frozen level (with the dead body) should be drawn underneath this screen
     public boolean isShowingBody() {
-        return running && frame < BODY_END;
+        return running && showBody && frame < BODY_END;
     }
 
     @Override

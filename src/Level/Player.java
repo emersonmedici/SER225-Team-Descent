@@ -461,7 +461,7 @@ public abstract class Player extends GameObject {
     }
 
     // the footstep sound for the tile under the player's feet (the bottom middle of their collision box)
-    protected SoundEffect getFootstepSound() {
+    public SoundEffect getFootstepSound() {
         Rectangle bounds = getBounds();
         MapTile tile = map.getTileByPosition(bounds.getX1() + bounds.getWidth() / 2f, bounds.getY2());
         Surface surface = tile != null ? tile.getSurface() : Surface.DIRT;
