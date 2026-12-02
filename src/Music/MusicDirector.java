@@ -195,7 +195,8 @@ public class MusicDirector {
         float chaseFadeSeconds = isChasing ? chaseFadeInSeconds : chaseFadeOutSeconds;
         chaseMix = moveToward(chaseMix, chaseTarget, 1f / (chaseFadeSeconds * Config.TARGET_FPS));
 
-        mapFade = moveToward(mapFade, 1f, 1f / (mapFadeInSeconds * Config.TARGET_FPS));
+        //mapFade = moveToward(mapFade, 1f, 1f / (mapFadeInSeconds * Config.TARGET_FPS));
+        mapFade = moveToward(mapFade, 1f, 1f / (currentMap.getMusicFadeInSeconds() * Config.TARGET_FPS));
     }
 
     // turns chaseMix into a volume for each track

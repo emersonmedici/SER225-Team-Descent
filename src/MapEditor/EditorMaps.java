@@ -8,6 +8,8 @@ import Maps.Cutscene1Map;
 import Maps.Level1Map;
 import Maps.Level1NewMap;
 import Maps.NothingMap;
+import Maps.EndCutsceneMap;
+import Maps.NewMapChase;
 
 import java.util.ArrayList;
 
@@ -21,6 +23,8 @@ public class EditorMaps {
             add("Level1NewMap");
             add("Cutscene1Map");
             add("NothingMap");
+            add("EndCutsceneMap");
+            add("NewMapChase");
         }};
     }
 
@@ -40,6 +44,10 @@ public class EditorMaps {
                 return new Cutscene1Map();
             case "NothingMap":
                 return new NothingMap();
+            case "EndCutsceneMap":
+                return new EndCutsceneMap();
+            case "NewMapChase":
+                return new NewMapChase();
             default:
                 throw new RuntimeException("Unrecognized map name");
         }

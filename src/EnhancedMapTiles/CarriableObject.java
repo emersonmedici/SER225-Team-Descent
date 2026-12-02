@@ -27,6 +27,9 @@ public class CarriableObject extends EnhancedMapTile {
 
     public String getInspectionTitle() { return "Item"; }
 
+    //use to add the line of dialogue for tyson to comment on the journal's content
+    public String[] getInspectionDialogue() { return null; }
+
     // what the player hears when picking this up -- items made of something specific (paper, plastic) override it
     public SoundEffect getPickupSound() { return SoundEffect.PICKUP; }
 
