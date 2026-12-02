@@ -5,6 +5,7 @@ import Engine.Key;
 import Engine.KeyLocker;
 import Engine.Keyboard;
 import Engine.Screen;
+import EnhancedMapTiles.CarriableObject;
 import Utils.Mouse;
 import Game.GameState;
 import Game.ScreenCoordinator;
@@ -122,6 +123,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 }
                 return;
             }
+            if (openPickupInspection()) return;
             if (inspectPressed && !player.isLocked() && !map.getTextbox().isActive()
                     && map.getActiveScript() == null) {
                 itemInspectionScreen.open(player.getCarriedObject());
@@ -137,6 +139,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 }
                 player.update();
                 map.update(player);
+                if (openPickupInspection()) return;
                 inventoryScreen.update();
                 break;
             // if level has been completed, bring up level cleared screen
@@ -150,6 +153,18 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 darkScreen2.update();
                 break;
         }
+    }
+
+    private boolean openPickupInspection() {
+        // Let the pickup script and any following dialogue finish before pausing gameplay.
+        if (playLevelScreenState != PlayLevelScreenState.RUNNING || player.isLocked()
+                || map.getTextbox().isActive() || map.getActiveScript() != null) {
+            return false;
+        }
+        CarriableObject item = player.consumePickupInspection();
+        if (item == null) return false;
+        itemInspectionScreen.open(item);
+        return itemInspectionScreen.isOpen();
     }
 
     @Override
