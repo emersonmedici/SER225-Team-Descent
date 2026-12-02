@@ -1,7 +1,6 @@
 package Engine;
 
 import Utils.Colors;
-
 import java.awt.*;
 
 /*
@@ -14,8 +13,8 @@ public class Config {
     public static final String MAP_FILES_PATH = "MapFiles/";
     public static final String MUSIC_PATH = RESOURCES_PATH + "Music/";
     public static final String SOUNDS_PATH = RESOURCES_PATH + "Sounds/";
-    public static final int GAME_WINDOW_WIDTH = 800;
-    public static final int GAME_WINDOW_HEIGHT = 605;
+    public static final int GAME_WINDOW_WIDTH = 1920; //changed from 800 to 1920
+    public static final int GAME_WINDOW_HEIGHT = 1080; //changed from 605 to 1080
     public static final Color TRANSPARENT_COLOR = Colors.MAGENTA;
 
     // POWER_SAVER does not hog CPU as much, but can potentially stutter/lag on lower end computers if they cannot handle reaching the target FPS

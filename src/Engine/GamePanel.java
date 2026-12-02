@@ -2,11 +2,9 @@ package Engine;
 
 import GameObject.Rectangle;
 import SpriteFont.SpriteFont;
-import Utils.Colors;
 import Utils.Mouse;
-
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 /*
  * This is where the game loop process and render back buffer is setup
@@ -63,7 +61,7 @@ public class GamePanel extends JPanel {
 		pauseLabel.setOutlineColor(Color.black);
 		pauseLabel.setOutlineThickness(2.0f);
 
-		pauseLabel2 = new SpriteFont("move player - WASD", 280, 250, "Arial", 24, Color.white);
+		pauseLabel2 = new SpriteFont("move player - Arrow Keys", 280, 250, "Arial", 24, Color.white);
 		pauseLabel2.setOutlineColor(Color.black);
 		pauseLabel2.setOutlineThickness(2.0f);
 
@@ -71,7 +69,7 @@ public class GamePanel extends JPanel {
 		pauseLabel3.setOutlineColor(Color.black);
 		pauseLabel3.setOutlineThickness(2.0f);
 
-		pauseLabel4 = new SpriteFont("toggle flashlight - f", 290, 310, "Arial", 24, Color.white);
+		pauseLabel4 = new SpriteFont("use held item / flashlight - left click", 190, 310, "Arial", 24, Color.white);
 		pauseLabel4.setOutlineColor(Color.black);
 		pauseLabel4.setOutlineThickness(2.0f);
 
@@ -103,8 +101,8 @@ public class GamePanel extends JPanel {
 
 	// this is called later after instantiation, and will initialize screenManager
 	public void setupGame() {
-		setBackground(Colors.CORNFLOWER_BLUE);
-		screenManager.initialize(new Rectangle(getX(), getY(), getWidth(), getHeight()));
+		setBackground(Color.BLACK);
+		screenManager.initialize(new Rectangle(getX(), getY(), 800, 605));
 	}
 
 	// this starts the timer (the game loop is started here)
@@ -187,8 +185,30 @@ public class GamePanel extends JPanel {
 		if (doPaint) {
 			// every repaint call will schedule this method to be called
 			// when called, it will setup the graphics handler and then call this class's draw method
-			graphicsHandler.setGraphics((Graphics2D) g);
+
+			Graphics2D g2 = (Graphics2D) g.create();
+			double baseWidth = 800; //original width
+			double  baseHeight = 605; //original height
+
+			//double scale = Math.floor(Math.min(getWidth() / baseWidth, getHeight() / baseHeight));
+			double scale = Math.min(getWidth() / baseWidth, getHeight() / baseHeight);
+			// prevent the scale from becoming zero if the window is smaller than the game.
+			//scale = Math.max(1.0, scale);
+
+			//keeps the content centered
+			double offsetx = (getWidth() - baseWidth * scale) / 2;
+			double offsety = (getHeight() - baseHeight * scale) / 2;
+
+			g2.translate(offsetx, offsety);
+			g2.scale(scale, scale);
+
+			//limits drawing area
+			g2.clipRect(0, 0, (int)(baseWidth), (int)(baseHeight));
+
+			graphicsHandler.setGraphics(g2);
 			draw();
+			g2.dispose(); //clears g2
+
 		}
 	}
 }

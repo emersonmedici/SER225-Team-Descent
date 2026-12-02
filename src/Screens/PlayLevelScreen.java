@@ -1,12 +1,13 @@
 package Screens;
 
+import Engine.GameWindow;
 import Engine.GraphicsHandler;
 import Engine.Key;
 import Engine.KeyLocker;
 import Engine.Keyboard;
 import Engine.Screen;
 import Engine.ScreenManager;
-import Utils.Mouse;
+import EnhancedMapTiles.CarriableObject;
 import Game.GameState;
 import Game.ScreenCoordinator;
 import Level.*;
@@ -25,9 +26,8 @@ import Sound.SoundManager;
 import Utils.Direction;
 
 import Scripts.SimpleTextScript;
-
+import Utils.Mouse;
 import java.awt.Color;
-
 // This class is for when the RPG game is actually being played
 public class PlayLevelScreen extends Screen implements GameListener {
     protected ScreenCoordinator screenCoordinator;
@@ -39,11 +39,6 @@ public class PlayLevelScreen extends Screen implements GameListener {
     protected DarkScreen2 darkScreen2;
     protected JumpscareScreen jumpscareScreen;
     protected DeathScreen deathScreen;
-
-    // TESTING ONLY: J plays the danger entity jumpscare, K plays the vent one (the level restarts after, like dying)
-    // set to false before the final submission
-    private static final boolean JUMPSCARE_TEST_KEYS = true;
-    private final KeyLocker jumpscareTestKeyLocker = new KeyLocker();
 
     // After a jumpscare, the restarted level fades in from black over this many frames (60 = 1 second)
     private static final int LEVEL_FADE_IN_FRAMES = 60;
@@ -149,6 +144,9 @@ public class PlayLevelScreen extends Screen implements GameListener {
             inspectPressed = true;
         }
         if (playLevelScreenState == PlayLevelScreenState.RUNNING) {
+             if ((playLevelScreenState == PlayLevelScreenState.JUMPSCARE || playLevelScreenState == PlayLevelScreenState.DEATH_SCREEN) && GameWindow.getGameWindow().checkIfMgOpen()) {
+					GameWindow.getGameWindow().minigameCloser();
+             }
             if (itemInspectionScreen.isOpen()) {
                 itemInspectionScreen.update();
                 if (!itemInspectionScreen.isOpen()) {
@@ -161,6 +159,7 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 }
                 return;
             }
+            if (openPickupInspection()) return;
             if (inspectPressed && !player.isLocked() && !map.getTextbox().isActive() && map.getActiveScript() == null) {
                 itemInspectionScreen.open(player.getCarriedObject());
                 if (itemInspectionScreen.isOpen()) return;
@@ -173,14 +172,12 @@ public class PlayLevelScreen extends Screen implements GameListener {
                 if (levelFadeInFramesLeft > 0) {
                     levelFadeInFramesLeft--;
                 }
-                if (JUMPSCARE_TEST_KEYS) {
-                    updateJumpscareTestKeys();
-                }
                 if (usePressed && !player.isLocked()) {
                     player.useEquippedItem();
                 }
                 player.update();
                 map.update(player);
+                if (openPickupInspection()) return;
                 inventoryScreen.update();
                 break;
             // if level has been completed, bring up level cleared screen
@@ -209,21 +206,16 @@ public class PlayLevelScreen extends Screen implements GameListener {
         }
     }
 
-    // TESTING ONLY: plays a jumpscare when J or K is pressed (one press = one jumpscare)
-    private void updateJumpscareTestKeys() {
-        if (Keyboard.isKeyUp(Key.J)) {
-            jumpscareTestKeyLocker.unlockKey(Key.J);
-        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.J)) {
-            jumpscareTestKeyLocker.lockKey(Key.J);
-            onPlayerKilled(JumpscareScreen.Monster.DANGER);
+    private boolean openPickupInspection() {
+        // Let the pickup script and any following dialogue finish before pausing gameplay.
+        if (playLevelScreenState != PlayLevelScreenState.RUNNING || player.isLocked()
+                || map.getTextbox().isActive() || map.getActiveScript() != null) {
+            return false;
         }
-
-        if (Keyboard.isKeyUp(Key.K)) {
-            jumpscareTestKeyLocker.unlockKey(Key.K);
-        } else if (!jumpscareTestKeyLocker.isKeyLocked(Key.K)) {
-            jumpscareTestKeyLocker.lockKey(Key.K);
-            onPlayerKilled(JumpscareScreen.Monster.VENT);
-        }
+        CarriableObject item = player.consumePickupInspection();
+        if (item == null) return false;
+        itemInspectionScreen.open(item);
+        return itemInspectionScreen.isOpen();
     }
 
     @Override
@@ -242,6 +234,8 @@ public class PlayLevelScreen extends Screen implements GameListener {
     public void onRestart() {
         // Restart still returns to Level 1 with a fresh cat and empty inventory.
         System.out.println("Level completed!");
+        MiniGame.setIsCorrect(false);
+        MiniGame2.setWinGame(false);
         loadMap(new Level1NewMap(), PlayLevelScreenState.RUNNING, false);
     }
     // the player was killed: freeze the game and play the jumpscare (it calls onRestart when it's done)
@@ -251,6 +245,11 @@ public class PlayLevelScreen extends Screen implements GameListener {
         if (playLevelScreenState == PlayLevelScreenState.JUMPSCARE) {
             return;
         }
+
+        if (GameWindow.getGameWindow().checkIfMgOpen()) {
+            GameWindow.getGameWindow().minigameCloser();
+        }
+
         // cut the music, so the black wait is silent (the restarted level fades it back in)
         musicDirector.silenceUntilNextMap();
         // swap the player for their dead body (the game is frozen from here, so nothing changes it back)

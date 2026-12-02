@@ -4,7 +4,6 @@ import Engine.GameWindow;
 import Level.ScriptState;
 import Screens.MiniGame2;
 
-
 public class MiniGame2ScriptAction extends ScriptAction{
     @Override 
     public ScriptState execute() {

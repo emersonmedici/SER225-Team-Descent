@@ -538,7 +538,7 @@ public abstract class Map {
                 return true;
             }
         }
-        return false;
+        return player.getCarriedObject().use(player);
     }
 
     public void setActiveScript(Script script) {
