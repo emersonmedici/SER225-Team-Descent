@@ -61,7 +61,7 @@ public class GamePanel extends JPanel {
 		pauseLabel.setOutlineColor(Color.black);
 		pauseLabel.setOutlineThickness(2.0f);
 
-		pauseLabel2 = new SpriteFont("move player - WASD", 280, 250, "Arial", 24, Color.white);
+		pauseLabel2 = new SpriteFont("move player - Arrow Keys", 280, 250, "Arial", 24, Color.white);
 		pauseLabel2.setOutlineColor(Color.black);
 		pauseLabel2.setOutlineThickness(2.0f);
 
