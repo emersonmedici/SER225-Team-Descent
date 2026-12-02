@@ -20,6 +20,7 @@ import Music.MusicDirector;
 import Players.Cat;
 import Sound.SoundManager;
 import Utils.Direction;
+import Engine.GameWindow;
 
 import java.awt.Color;
 
@@ -137,6 +138,9 @@ public class PlayLevelScreen extends Screen implements GameListener {
             inspectPressed = true;
         }
         if (playLevelScreenState == PlayLevelScreenState.RUNNING) {
+             if ((playLevelScreenState == PlayLevelScreenState.JUMPSCARE || playLevelScreenState == PlayLevelScreenState.DEATH_SCREEN) && GameWindow.getGameWindow().checkIfMgOpen()) {
+					GameWindow.getGameWindow().minigameCloser();
+             }
             if (itemInspectionScreen.isOpen()) {
                 itemInspectionScreen.update();
                 if (!itemInspectionScreen.isOpen()) {
@@ -219,6 +223,8 @@ public class PlayLevelScreen extends Screen implements GameListener {
     public void onRestart() {
         // Restart still returns to Level 1 with a fresh cat and empty inventory.
         System.out.println("Level completed!");
+        MiniGame.setIsCorrect(false);
+        MiniGame2.setWinGame(false);
         loadMap(new Level1NewMap(), PlayLevelScreenState.RUNNING, false);
     }
     // the player was killed: freeze the game and play the jumpscare (it calls onRestart when it's done)
@@ -228,6 +234,11 @@ public class PlayLevelScreen extends Screen implements GameListener {
         if (playLevelScreenState == PlayLevelScreenState.JUMPSCARE) {
             return;
         }
+
+        if (GameWindow.getGameWindow().checkIfMgOpen()) {
+            GameWindow.getGameWindow().minigameCloser();
+        }
+
         // cut the music, so the black wait is silent (the restarted level fades it back in)
         musicDirector.silenceUntilNextMap();
         // swap the player for their dead body (the game is frozen from here, so nothing changes it back)

@@ -17,7 +17,9 @@ public class MiniGame {
 	private int[] i = {0,0,0,0,0};
 	GameWindow miniWindow = GameWindow.getGameWindow();
 
-    public MiniGame(String frameTitle, int frameWidth, int frameHeight) {
+	protected Player player;
+
+    public MiniGame(String frameTitle, int frameWidth, int frameHeight){
 		mainPanel = new JPanel();
 		mainPanel.setLayout(new GridBagLayout());
 		buttonPanel = new JPanel();
@@ -192,13 +194,12 @@ public class MiniGame {
 
     private void addButtonListener(JButton button) {
         button.addActionListener(new ActionListener() {
-            //@Override
-			Player player;
+			@Override
             public void actionPerformed(ActionEvent e) {
 				if (button == button6) {
 					checkCorrect();
-				} else if (button == close){ //|| player.getHealth() == 0){
-					miniWindow.minigameCloser(mainPanel);
+				} else if (button == close){
+					miniWindow.minigameCloser();
 				} else {
 					changeBackgroundColor(button);
 					mainPanel.revalidate();
@@ -257,7 +258,7 @@ public class MiniGame {
 				timer.setRepeats(false);
 
 				Timer timer2 = new Timer(1000, e -> { 
-					miniWindow.minigameCloser(mainPanel);
+					miniWindow.minigameCloser();
 				});
 				timer2.start();
 				timer2.setRepeats(false);
@@ -338,16 +339,5 @@ public class MiniGame {
 
 	public JPanel getPanel() {
 		return mainPanel;
-	}
-    public static void main(String[] args) {
-		MiniGame miniGame = new MiniGame("Minigame 1", 500, 500);
-		JFrame frame = new JFrame("Minigame 1");
-		frame.setSize(500, 500);
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-		frame.setLayout(new GridBagLayout());
-	    frame.add(miniGame.getPanel());
-
-    	frame.setVisible(true);
 	}
 }
