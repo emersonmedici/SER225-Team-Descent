@@ -46,13 +46,11 @@ public abstract class Player extends GameObject {
     protected Key MOVE_UP_KEY = Key.UP;
     protected Key MOVE_DOWN_KEY = Key.DOWN;
     protected Key INTERACT_KEY = Key.SPACE;
-    protected Key FLASHLIGHT_KEY = Key.F;
 
     // flashlight: a cone that follows the player and points where they last walked
     // the glow is a small circle of spill light so the player's own sprite isn't pitch black
     protected SpotLight flashlight = new SpotLight(0, 0, 288, 30);   // 6 tiles long, 60 degrees wide
     protected PointLight flashlightGlow = new PointLight(0, 0, 60);
-    protected boolean flashlightOn = false;
     // how far in front of the player's center the beam starts (world px)
     protected float flashlightOffset = 12;
 
@@ -109,7 +107,6 @@ public abstract class Player extends GameObject {
     public void suppressInspectionInputsUntilRelease() {
         // Inputs pressed in the inspection window must not trigger world actions on close.
         keyLocker.lockKey(INTERACT_KEY);
-        keyLocker.lockKey(FLASHLIGHT_KEY);
         for (Key key : INVENTORY_KEYS) keyLocker.lockKey(key);
         keyLocker.lockKey(Key.ZERO);
     }
@@ -258,7 +255,6 @@ public abstract class Player extends GameObject {
             updateFootsteps();
             updateVentSound();
 
-            handleFlashlightToggle();
         }
 
         // outside the !isLocked check so stamina still refills during textboxes and cutscenes
@@ -397,9 +393,6 @@ public abstract class Player extends GameObject {
             keyLocker.unlockKey(INTERACT_KEY);
         }
 
-        if (Keyboard.isKeyUp(FLASHLIGHT_KEY)) {
-            keyLocker.unlockKey(FLASHLIGHT_KEY);
-        }
     }
 
     // drains at a steady rate while sprinting, and refills along a curve otherwise
@@ -475,14 +468,6 @@ public abstract class Player extends GameObject {
         }
     }
 
-    // pressing F flips the flashlight; the key lock makes one press = one flip, even though update runs 60 times a second
-    protected void handleFlashlightToggle() {
-        if (Keyboard.isKeyDown(FLASHLIGHT_KEY) && !keyLocker.isKeyLocked(FLASHLIGHT_KEY)) {
-            flashlightOn = !flashlightOn;
-            keyLocker.lockKey(FLASHLIGHT_KEY);
-        }
-    }
-
     // points the flashlight where the player last walked and moves it to the player
     protected void updateFlashlight() {
         // last walking directions give 8-way aim; they're null until the player first moves
@@ -503,15 +488,26 @@ public abstract class Player extends GameObject {
     // lights the player is carrying this frame (the map adds these to its own lights when drawing)
     public ArrayList<Light> getLights() {
         ArrayList<Light> playerLights = new ArrayList<>();
-        if (flashlightOn) {
+        if (isFlashlightOn()) {
             playerLights.add(flashlight);
             playerLights.add(flashlightGlow);
         }
         return playerLights;
     }
 
-    public boolean isFlashlightOn() { return flashlightOn; }
-    public void setFlashlightOn(boolean flashlightOn) { this.flashlightOn = flashlightOn; }
+    public boolean isFlashlightOn() {
+        // A switched-on flashlight keeps shining while stored, but not after dropping it.
+        for (CarriableObject item : inventory) {
+            if (item instanceof Flashlight && ((Flashlight) item).isOn()) return true;
+        }
+        return false;
+    }
+
+    public void setFlashlightOn(boolean on) {
+        for (CarriableObject item : inventory) {
+            if (item instanceof Flashlight) ((Flashlight) item).setOn(on);
+        }
+    }
     public SpotLight getFlashlight() { return flashlight; }
     // anything extra the player should do based on interactions can be handled here
     protected void handlePlayerAnimation() {

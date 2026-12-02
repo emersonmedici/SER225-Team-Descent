@@ -69,7 +69,7 @@ public class GamePanel extends JPanel {
 		pauseLabel3.setOutlineColor(Color.black);
 		pauseLabel3.setOutlineThickness(2.0f);
 
-		pauseLabel4 = new SpriteFont("toggle flashlight - f", 290, 310, "Arial", 24, Color.white);
+		pauseLabel4 = new SpriteFont("use held item / flashlight - left click", 190, 310, "Arial", 24, Color.white);
 		pauseLabel4.setOutlineColor(Color.black);
 		pauseLabel4.setOutlineThickness(2.0f);
 

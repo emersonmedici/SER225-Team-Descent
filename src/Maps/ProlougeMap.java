@@ -1,6 +1,7 @@
 package Maps;
 
 import EnhancedMapTiles.MudObject;
+import EnhancedMapTiles.Flashlight;
 import EnhancedMapTiles.PushableRock;
 import Level.*;
 import NPCs.Dave;
@@ -21,6 +22,9 @@ public class ProlougeMap extends Map {
     @Override
     public ArrayList<EnhancedMapTile> loadEnhancedMapTiles() {
         ArrayList<EnhancedMapTile> enhancedMapTiles = new ArrayList<>();
+
+        // Beside the car at the prologue's starting area.
+        enhancedMapTiles.add(new Flashlight(getMapTile(14, 36).getLocation()));
         
         PushableRock pushableRock = new PushableRock(getMapTile(10, 28).getLocation());
         enhancedMapTiles.add(pushableRock);

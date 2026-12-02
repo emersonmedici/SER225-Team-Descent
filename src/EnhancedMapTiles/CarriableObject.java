@@ -22,6 +22,9 @@ public class CarriableObject extends EnhancedMapTile {
 
     public boolean isInspectable() { return false; }
 
+    // Override for items that have their own action when used with left-click.
+    public boolean use(Player player) { return false; }
+
     public String getInspectionTitle() { return "Item"; }
 
     // what the player hears when picking this up -- items made of something specific (paper, plastic) override it
