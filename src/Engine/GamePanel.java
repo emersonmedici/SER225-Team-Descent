@@ -190,7 +190,10 @@ public class GamePanel extends JPanel {
 			double baseWidth = 800; //original width
 			double  baseHeight = 605; //original height
 
+			//double scale = Math.floor(Math.min(getWidth() / baseWidth, getHeight() / baseHeight));
 			double scale = Math.min(getWidth() / baseWidth, getHeight() / baseHeight);
+			// prevent the scale from becoming zero if the window is smaller than the game.
+			//scale = Math.max(1.0, scale);
 
 			//keeps the content centered
 			double offsetx = (getWidth() - baseWidth * scale) / 2;
