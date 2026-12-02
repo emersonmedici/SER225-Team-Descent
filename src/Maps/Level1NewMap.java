@@ -1,6 +1,7 @@
 package Maps;
 
 import EnhancedMapTiles.BlockedWallTile2;
+import EnhancedMapTiles.Flashlight;
 import EnhancedMapTiles.JournalEntry1;
 import EnhancedMapTiles.JournalEntry2;
 import EnhancedMapTiles.JournalEntry3;
@@ -40,6 +41,8 @@ public class Level1NewMap extends Map {
         // Player removes every BlockedWallTile2 once the simon says puzzle is won
         enhancedMapTiles.add(new BlockedWallTile2(getMapTile(26, 86).getLocation()));
         enhancedMapTiles.add(new BlockedWallTile2(getMapTile(27, 86).getLocation()));
+
+        enhancedMapTiles.add(new Flashlight(getMapTile(16, 90).getLocation()));
 
         // simon says puzzle in the puzzle room
         Mg simonSays = new Mg(getMapTile(43, 90).getLocation(), 5);

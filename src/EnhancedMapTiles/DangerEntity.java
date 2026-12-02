@@ -88,6 +88,11 @@ public class DangerEntity extends EnhancedMapTile implements Threat {
 
     @Override
     public void update(Player player) {
+
+        if (map.getTextbox().isActive()) {
+            return;
+        }
+
         if (hasStarted == false) {
             start(player);
         }
