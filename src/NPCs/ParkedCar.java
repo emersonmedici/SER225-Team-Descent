@@ -15,7 +15,7 @@ import Utils.Point;
 public class ParkedCar extends NPC {
 
     public ParkedCar(int id, Point location) {
-        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("car2.png"), 64, 64), "WALK_LEFT");
+        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Resources/car2.png"), 64, 64), "WALK_LEFT");
     }
 
     @Override

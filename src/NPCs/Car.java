@@ -20,7 +20,7 @@ public class Car extends NPC {
     
     public Car(int id, Point location) {
         //super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Bug.png"), 24, 15), "WALK_RIGHT");
-        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("car2.png"), 64, 64), "WALK_RIGHT");
+        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Resources/car2.png"), 64, 64), "WALK_RIGHT");
     }
 
     

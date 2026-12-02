@@ -16,7 +16,7 @@ public class Cat extends Player {
 
     public Cat(float x, float y, int health) {
         // each frame in Player.png is 32x32 (the character is 14x22 in the middle, 4 pixels in from the old 24x24 frames)
-        super(new SpriteSheet(ImageLoader.load("Player.png"), 32, 32), x, y, "STAND_RIGHT", health);
+        super(new SpriteSheet(ImageLoader.load("Resources/Player.png"), 32, 32), x, y, "STAND_RIGHT", health);
         walkSpeed = 2.3f;
     }
 

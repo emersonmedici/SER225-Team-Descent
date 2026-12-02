@@ -33,7 +33,7 @@ public class CarriableObject extends EnhancedMapTile {
     }
 
     public CarriableObject(Point location) {
-        this(location, new SpriteSheet(ImageLoader.load("Rock.png"), 16, 16));
+        this(location, new SpriteSheet(ImageLoader.load("Resources/Rock.png"), 16, 16));
     }
 
     protected CarriableObject(Point location, SpriteSheet spriteSheet) {

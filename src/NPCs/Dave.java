@@ -20,7 +20,7 @@ public class Dave extends NPC {
     
     public Dave(int id, Point location) {
         //super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Bug.png"), 24, 15), "WALK_RIGHT");
-        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Dave.png"), 24, 24), "WALK_LEFT");
+        super(id, location.x, location.y, new SpriteSheet(ImageLoader.load("Resources/Dave.png"), 24, 24), "WALK_LEFT");
     }
 
     

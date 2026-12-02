@@ -21,6 +21,17 @@ public class MiniGame2 {
 	private static boolean winGame;
 	GameWindow miniWindow = GameWindow.getGameWindow();
 
+	// Loads a picture from inside the game (not a file on disk), so it also works when the game is packed into a jar.
+	// A missing picture gives an empty icon instead of crashing.
+	private static ImageIcon loadIcon(String path) {
+		java.net.URL url = MiniGame2.class.getClassLoader().getResource(path);
+		if (url == null) {
+			System.out.println("Unable to find image " + path);
+			return new ImageIcon();
+		}
+		return new ImageIcon(url);
+	}
+
     public MiniGame2(String frameTitle, int frameWidth, int frameHeight) {
 		GridBagConstraints a = new GridBagConstraints();
 		a.gridx = 0;
@@ -97,31 +108,31 @@ public class MiniGame2 {
 		infoPanel.add(nameLabel, l);
 		infoPanel.add(infoLabel, m);
 
-		icon = new ImageIcon("Resources/Tile1.png");
+		icon = loadIcon("Resources/Tile1.png");
 		button = new JButton (icon);
 
-		icon2 = new ImageIcon("Resources/Triangle.png");
+		icon2 = loadIcon("Resources/Triangle.png");
 		button2 = new JButton (icon2);
 
-		icon3 = new ImageIcon("Resources/Circle.png");
+		icon3 = loadIcon("Resources/Circle.png");
 		button3 = new JButton (icon3);
 
-		icon4 = new ImageIcon("Resources/Arrow.png");
+		icon4 = loadIcon("Resources/Arrow.png");
 		button4 = new JButton (icon4);
 
-		icon5 = new ImageIcon("Resources/Swirl.png"); 
+		icon5 = loadIcon("Resources/Swirl.png"); 
 		button5 = new JButton (icon5);	
 		
-		icon6 = new ImageIcon("Resources/Umbrella.png"); 
+		icon6 = loadIcon("Resources/Umbrella.png"); 
 		button6 = new JButton (icon6);
 
-		icon7 = new ImageIcon("Resources/Mountains.png");
+		icon7 = loadIcon("Resources/Mountains.png");
 		button7 = new JButton (icon7);
 
-		icon8 = new ImageIcon("Resources/Idk.png"); 
+		icon8 = loadIcon("Resources/Idk.png"); 
 		button8 = new JButton (icon8);
 
-		icon9 = new ImageIcon("Resources/Hourglass.png");
+		icon9 = loadIcon("Resources/Hourglass.png");
 		button9 = new JButton (icon9);
 
 		close = new JButton("Close");

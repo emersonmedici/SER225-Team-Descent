@@ -10,10 +10,11 @@ import java.awt.*;
  */
 public class Config {
     public static final int TARGET_FPS = 60;
-    public static final String RESOURCES_PATH = "Resources/";
+    public static final String RESOURCES_PATH = "";
     public static final String MAP_FILES_PATH = "MapFiles/";
-    public static final String MUSIC_PATH = RESOURCES_PATH + "Music/";
-    public static final String SOUNDS_PATH = RESOURCES_PATH + "Sounds/";
+    // music and sounds are loaded from inside the game (the Resources folder is a resource root), so they work in a jar too
+    public static final String MUSIC_PATH = "Resources/Music/";
+    public static final String SOUNDS_PATH = "Resources/Sounds/";
     public static final int GAME_WINDOW_WIDTH = 800;
     public static final int GAME_WINDOW_HEIGHT = 605;
     public static final Color TRANSPARENT_COLOR = Colors.MAGENTA;

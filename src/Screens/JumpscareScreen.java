@@ -26,8 +26,8 @@ public class JumpscareScreen extends Screen {
     public enum Monster {
         // image, frame size in the sheet, and where its face is in the frame (in sprite pixels) so the lunge zooms onto it
         // outlined versions of each monster's sprite, made from the jumpscare pictures
-        DANGER("JumpscareDanger.png", 46, 32, 23.5f, 10f, 12f),
-        VENT("JumpscareVent.png", 32, 32, 5.5f, 15f, 13f);
+        DANGER("Resources/JumpscareDanger.png", 46, 32, 23.5f, 10f, 12f),
+        VENT("Resources/JumpscareVent.png", 32, 32, 5.5f, 15f, 13f);
 
         private final String imageName;
         private final int frameWidth;
@@ -129,7 +129,7 @@ public class JumpscareScreen extends Screen {
         // Loaded now, not when the player dies, so nothing stalls at the moment of the scare
         dangerImage = loadFrame(Monster.DANGER);
         ventImage = loadFrame(Monster.VENT);
-        daveImage = ImageLoader.load("JumpscareDave.png");
+        daveImage = ImageLoader.load("Resources/JumpscareDave.png");
         for (int i = 0; i < STATIC_FRAME_COUNT; i++) {
             staticFrames[i] = makeStaticFrame();
         }

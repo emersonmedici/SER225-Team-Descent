@@ -14,7 +14,7 @@ public class Mg extends EnhancedMapTile {
         super(
             location.x,
             location.y,
-            new SpriteSheet(ImageLoader.load("Mg1.png"), 16, 16),
+            new SpriteSheet(ImageLoader.load("Resources/Mg1.png"), 16, 16),
             TileType.NOT_PASSABLE 
     );
     }
@@ -23,7 +23,7 @@ public class Mg extends EnhancedMapTile {
         super(
             location.x,
             location.y,
-            new SpriteSheet(ImageLoader.load("Mg2.png"), 16, 16),
+            new SpriteSheet(ImageLoader.load("Resources/Mg2.png"), 16, 16),
             TileType.NOT_PASSABLE 
     );
     }
@@ -32,7 +32,7 @@ public class Mg extends EnhancedMapTile {
         super(
             location.x,
             location.y,
-            new SpriteSheet(ImageLoader.load("Panel1.png"), 12, 9),
+            new SpriteSheet(ImageLoader.load("Resources/Panel1.png"), 12, 9),
             TileType.NOT_PASSABLE 
     );
     }

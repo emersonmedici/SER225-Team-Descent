@@ -15,7 +15,7 @@ public class MudObject extends EnhancedMapTile {
         super(
             location.x,
             location.y,
-            new SpriteSheet(ImageLoader.load("Mud.png"), 16, 16),
+            new SpriteSheet(ImageLoader.load("Resources/Mud.png"), 16, 16),
             TileType.PASSABLE
         );
     }

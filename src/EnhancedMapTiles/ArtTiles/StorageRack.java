@@ -27,7 +27,7 @@ public class StorageRack extends EnhancedMapTile {
     // Built before super() runs, so it can't rely on any fields
     // image is (x = column, y = row) in the sprite sheet
     private static GameObject loadImage(Point location, Point image) {
-        SpriteSheet spriteSheet = new SpriteSheet(ImageLoader.load("StorageRack.png"), 32, 32);
+        SpriteSheet spriteSheet = new SpriteSheet(ImageLoader.load("Resources/StorageRack.png"), 32, 32);
         BufferedImage subImage = spriteSheet.getSubImage((int)image.y, (int)image.x);
         Frame frame = new FrameBuilder(subImage)
             .withBounds(ArtTileBounds.fitToImage(subImage))

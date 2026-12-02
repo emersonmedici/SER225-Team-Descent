@@ -14,7 +14,7 @@ public class WallTileY extends EnhancedMapTile {
         super(
             location.x,
             location.y,
-            new SpriteSheet(ImageLoader.load("BlockedWallY.png"), 16, 16),
+            new SpriteSheet(ImageLoader.load("Resources/BlockedWallY.png"), 16, 16),
             TileType.NOT_PASSABLE 
     );
     }

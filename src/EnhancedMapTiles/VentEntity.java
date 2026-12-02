@@ -1,7 +1,6 @@
 package EnhancedMapTiles;
 
 import Builders.FrameBuilder;
-import Engine.GraphicsHandler;
 import Engine.ImageLoader;
 import GameObject.Frame;
 import GameObject.GameObject;
@@ -9,23 +8,17 @@ import GameObject.ImageEffect;
 import GameObject.SpriteSheet;
 import Level.EnhancedMapTile;
 import Level.GameListener;
-import Level.NPC;
 import Level.Player;
-import Level.PlayerState;
 import Level.TileType;
-import Level.Map;
 import Level.NodeBase;
 import Level.AStar;
-import Level.MapTile;
 import Level.StepCounter;
 import Level.Threat;
 import Sound.SoundEffect;
 import Sound.SoundManager;
 import Level.BreadthFirstSearch;
-import Utils.Direction;
 import Utils.Point;
 
-import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
 
@@ -57,7 +50,7 @@ public class VentEntity extends EnhancedMapTile implements Threat {
 
 
     public VentEntity(Point location) {
-        super(location.x, location.y, new SpriteSheet(ImageLoader.load("VentEntity.png"), 32, 32), TileType.PASSABLE);
+        super(location.x, location.y, new SpriteSheet(ImageLoader.load("Resources/VentEntity.png"), 32, 32), TileType.PASSABLE);
     }
 
     public void start(Player player) {

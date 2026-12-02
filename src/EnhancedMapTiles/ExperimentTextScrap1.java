@@ -18,7 +18,7 @@ public class ExperimentTextScrap1 extends CarriableObject {
     }
 
     private static SpriteSheet loadSpriteSheet() {
-        BufferedImage image = ImageLoader.load("PaperIcon.png");
+        BufferedImage image = ImageLoader.load("Resources/PaperIcon.png");
         return new SpriteSheet(image, image.getWidth(), image.getHeight());
     }
 
@@ -40,7 +40,7 @@ public class ExperimentTextScrap1 extends CarriableObject {
     @Override
     public BufferedImage getInspectionImage() {
         if (inspectionImage == null) {
-            inspectionImage = ImageLoader.load("PaperText.png");
+            inspectionImage = ImageLoader.load("Resources/PaperText.png");
         }
         return inspectionImage;
     }

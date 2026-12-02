@@ -3,6 +3,7 @@ package Tilesets;
 import Builders.FrameBuilder;
 import Builders.MapTileBuilder;
 import Engine.Config;
+import Engine.ImageLoader;
 import GameObject.Frame;
 import Level.Surface;
 import Level.TileType;
@@ -25,7 +26,7 @@ public class Level1Tileset extends Tileset {
     private static final Color FILL_COLOR = new Color(255, 0, 255);
 
     public Level1Tileset() {
-        super(loadWithFilledTransparency("level1Spritesheet1.png", FILL_COLOR), 16, 16, 3);
+        super(loadWithFilledTransparency("Resources/level1Spritesheet1.png", FILL_COLOR), 16, 16, 3);
     }
 
     // loads the image without ImageLoader (which would turn transparent pixels black and magenta pixels transparent)
@@ -33,7 +34,7 @@ public class Level1Tileset extends Tileset {
     private static BufferedImage loadWithFilledTransparency(String imageFileName, Color fillColor) {
         BufferedImage image;
         try {
-            BufferedImage initialImage = ImageIO.read(new File(Config.RESOURCES_PATH + imageFileName));
+            BufferedImage initialImage = ImageIO.read(ImageLoader.class.getClassLoader().getResource(Config.RESOURCES_PATH + imageFileName));
             image = new BufferedImage(initialImage.getWidth(), initialImage.getHeight(), BufferedImage.TYPE_INT_ARGB);
             image.getGraphics().drawImage(initialImage, 0, 0, null);
         } catch (IOException e) {

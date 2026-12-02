@@ -9,8 +9,8 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
-import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -31,7 +31,7 @@ class LoadedSound {
     private int lastVariation = -1;
 
     LoadedSound(String baseName) {
-        for (File file : findFiles(baseName)) {
+        for (URL file : findFiles(baseName)) {
             Clip[] voices = loadVoices(file);
             if (voices != null) {
                 variations.add(voices);
@@ -46,15 +46,16 @@ class LoadedSound {
     }
 
     // "name.wav" plus "name_1.wav", "name_2.wav"... stopping at the first missing number
-    private static ArrayList<File> findFiles(String baseName) {
-        ArrayList<File> files = new ArrayList<>();
-        File single = new File(Config.SOUNDS_PATH + baseName + ".wav");
-        if (single.exists()) {
+    // loaded from inside the game (not files on disk), so they also work when the game is packed into a jar
+    private static ArrayList<URL> findFiles(String baseName) {
+        ArrayList<URL> files = new ArrayList<>();
+        URL single = findSound(baseName + ".wav");
+        if (single != null) {
             files.add(single);
         }
         for (int i = 1; i <= MAX_VARIATIONS; i++) {
-            File variation = new File(Config.SOUNDS_PATH + baseName + "_" + i + ".wav");
-            if (!variation.exists()) {
+            URL variation = findSound(baseName + "_" + i + ".wav");
+            if (variation == null) {
                 break;
             }
             files.add(variation);
@@ -62,8 +63,13 @@ class LoadedSound {
         return files;
     }
 
+    // null if there's no sound with that name
+    private static URL findSound(String fileName) {
+        return LoadedSound.class.getClassLoader().getResource(Config.SOUNDS_PATH + fileName);
+    }
+
     // reads the file once, then opens several clips that all share the same audio data
-    private static Clip[] loadVoices(File file) {
+    private static Clip[] loadVoices(URL file) {
         try (AudioInputStream fileStream = AudioSystem.getAudioInputStream(file)) {
             AudioInputStream stream = toStereo(fileStream);
             AudioFormat format = stream.getFormat();
@@ -76,7 +82,7 @@ class LoadedSound {
             }
             return voices;
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException | IllegalArgumentException ex) {
-            System.out.println("Unable to load sound file " + file.getPath() + ": " + ex.getMessage());
+            System.out.println("Unable to load sound file " + file + ": " + ex.getMessage());
             return null;
         }
     }

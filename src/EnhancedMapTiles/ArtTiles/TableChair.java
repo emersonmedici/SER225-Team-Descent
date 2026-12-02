@@ -37,7 +37,7 @@ public class TableChair extends EnhancedMapTile {
 
     // Built before super() runs, so it can't rely on any fields
     private static GameObject loadImage(Point location, int index) {
-        SpriteSheet spriteSheet = new SpriteSheet(ImageLoader.load("TableChair.png"), 16, 16);
+        SpriteSheet spriteSheet = new SpriteSheet(ImageLoader.load("Resources/TableChair.png"), 16, 16);
 
         int sheetIndex = index;
         ImageEffect imageEffect = ImageEffect.NONE;

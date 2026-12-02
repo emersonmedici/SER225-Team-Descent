@@ -4,7 +4,6 @@ import Builders.FrameBuilder;
 import Builders.MapTileBuilder;
 import Engine.ImageLoader;
 import GameObject.Frame;
-import GameObject.ImageEffect;
 import Level.Surface;
 import Level.TileType;
 import Level.Tileset;
@@ -15,7 +14,7 @@ import java.util.ArrayList;
 public class SimpleTileSheet extends Tileset {
 
     public SimpleTileSheet() {
-        super(ImageLoader.load("SimpleTileSheet.png"), 16, 16, 3);
+        super(ImageLoader.load("Resources/SimpleTileSheet.png"), 16, 16, 3);
     }
 
     @Override

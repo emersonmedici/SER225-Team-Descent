@@ -1,7 +1,6 @@
 package EnhancedMapTiles;
 
 import Builders.FrameBuilder;
-import Engine.GraphicsHandler;
 import Engine.ImageLoader;
 import GameObject.Frame;
 import GameObject.GameObject;
@@ -10,11 +9,8 @@ import GameObject.Rectangle;
 import GameObject.SpriteSheet;
 import Level.EnhancedMapTile;
 import Level.GameListener;
-import Level.NPC;
 import Level.Player;
-import Level.PlayerState;
 import Level.TileType;
-import Level.Map;
 import Level.NodeBase;
 import Level.AStar;
 import Level.BreadthFirstSearch;
@@ -64,7 +60,7 @@ public class DangerEntity extends EnhancedMapTile implements Threat {
 
 
     public DangerEntity(Point location) {
-        super(location.x, location.y, new SpriteSheet(ImageLoader.load("DangerEntity.png"), 46, 32), TileType.PASSABLE);
+        super(location.x, location.y, new SpriteSheet(ImageLoader.load("Resources/DangerEntity.png"), 46, 32), TileType.PASSABLE);
         
     }
 

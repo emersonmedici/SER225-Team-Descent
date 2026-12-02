@@ -21,7 +21,7 @@ public abstract class JournalEntry extends CarriableObject {
     }
 
     private static SpriteSheet loadSpriteSheet() {
-        BufferedImage image = ImageLoader.load("PaperIcon.png");
+        BufferedImage image = ImageLoader.load("Resources/PaperIcon.png");
         return new SpriteSheet(image, image.getWidth(), image.getHeight());
     }
 
@@ -43,7 +43,7 @@ public abstract class JournalEntry extends CarriableObject {
     @Override
     public BufferedImage getInspectionImage() {
         if (inspectionImage == null) {
-            inspectionImage = ImageLoader.load("JournalEntry" + entryNumber + ".png");
+            inspectionImage = ImageLoader.load("Resources/JournalEntry" + entryNumber + ".png");
         }
         return inspectionImage;
     }

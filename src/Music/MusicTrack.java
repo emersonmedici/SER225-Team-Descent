@@ -8,8 +8,8 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
-import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 
 // One looping piece of music, loaded fully into memory.
 // Volume is set on a 0..1 scale and converted to decibels, which is what Java's mixer actually works in.
@@ -27,8 +27,16 @@ public class MusicTrack {
         this.fileName = fileName;
         String path = Config.MUSIC_PATH + fileName;
 
-        // try-with-resources closes the file stream for us; by then the clip has already copied the audio into memory
-        try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(new File(path))) {
+        // loaded from inside the game (not a file on disk), so it also works when the game is packed into a jar
+        URL url = MusicTrack.class.getClassLoader().getResource(path);
+        if (url == null) {
+            System.out.println("Unable to find music file " + path);
+            clip = null;
+            return;
+        }
+
+        // try-with-resources closes the stream for us; by then the clip has already copied the audio into memory
+        try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(url)) {
             clip = AudioSystem.getClip();
             clip.open(audioStream);
 

@@ -25,7 +25,7 @@ public class Keycard1 extends CarriableObject {
     }
 
     private static SpriteSheet loadSpriteSheet() {
-        BufferedImage image = ImageLoader.load("Keycard1.png");
+        BufferedImage image = ImageLoader.load("Resources/Keycard1.png");
         return new SpriteSheet(image, image.getWidth(), image.getHeight());
     }
 
